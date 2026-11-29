@@ -1,583 +1,501 @@
 /**
- * Pallavi Gupta - Personal Portfolio & Digital Studio Controller
- * Handles interactive filters, form routing (WhatsApp / Email),
- * and password-protected Admin Project Manager with localStorage persistence.
+ * IMPACT DIGITAL — CORE JAVASCRIPT ENGINE
+ * Handles: 15 Benefit Headline Rotator, 20 CTA Switcher, Pricing Calculation,
+ * Interactive Lead Capture with LocalStorage, WhatsApp Dispatcher,
+ * Password-Protected Admin Panel, FAQ Accordions, and UPI Copy.
  */
 
-// Default Projects Data (Verifiable, High-Impact Work)
-const DEFAULT_PROJECTS = [
-  {
-    id: "proj-1",
-    title: "Impact Digital Agency Platform",
-    category: "web-dev",
-    categoryLabel: "Web & Digital Studio",
-    metric: "Co-Founder",
-    description: "Architected and scaled the official web infrastructure and digital marketing agency platform for Impact Digital. Features high-speed responsive UI, dynamic CMS portal, and high-converting lead funnels.",
-    tags: ["HTML5 / Modern CSS", "Vanilla JavaScript", "Lead Funnel", "PWA Ready"],
-    link: "https://github.com/prashantsharma615/impact-digital",
-    linkLabel: "View Repository & Code"
-  },
-  {
-    id: "proj-2",
-    title: "Creator Brand: 10K to 150K Growth",
-    category: "social-media",
-    categoryLabel: "Social Strategy",
-    metric: "15x Follower Growth",
-    description: "Executed a comprehensive content and distribution overhaul for a top lifestyle creator. Engineered hook-driven viral reels, high-engagement carousels, and algorithmic distribution loops over 90 days.",
-    tags: ["Instagram Reels", "Content Calendar", "Audience Engagement", "Organic Viral Loops"],
-    link: "https://instagram.com/socialmediahandlewithpallavi",
-    linkLabel: "Explore Strategy"
-  },
-  {
-    id: "proj-3",
-    title: "Krishan Astrologer Vedic PWA App",
-    category: "web-dev",
-    categoryLabel: "Web & App Dev",
-    metric: "Astronomical Accuracy",
-    description: "Engineered a production-ready Vedic astrology PWA application supporting Lahiri sidereal calculations, Vimshottari dasha, Panchang, and Google Firebase backend with Cloud Firestore sync.",
-    tags: ["HTML5 / CSS3", "Vedic Algorithms", "Firebase Auth & Firestore", "Offline PWA"],
-    link: "https://github.com/prashantsharma615/krishanastrologer",
-    linkLabel: "View Live App Project"
-  },
-  {
-    id: "proj-4",
-    title: "D2C E-Commerce Meta Ad Campaign",
-    category: "meta-ads",
-    categoryLabel: "Performance Marketing",
-    metric: "4.8x Direct ROAS",
-    description: "Spearheaded targeted Meta paid advertising campaigns for a growing D2C fashion brand. Optimized audience segmentation, dynamic creative testing, and reduced Customer Acquisition Cost (CAC) by 38%.",
-    tags: ["Meta Ads Manager", "Retargeting Funnels", "A/B Creative Testing", "ROAS Optimization"],
-    link: "#contact",
-    linkLabel: "Request Case Study"
-  },
-  {
-    id: "proj-5",
-    title: "Executive Thought Leadership Reels",
-    category: "video-production",
-    categoryLabel: "Video Production",
-    metric: "82% Retention Rate",
-    description: "Produced, scripted, and edited short-form cinematic video reels for startup founders and executives. Designed thumb-stopping hooks, kinetic typography, and motion pacing tailored for high watch time.",
-    tags: ["CapCut / Premiere Pro", "Kinetic Typography", "Hook Writing", "Sound Design"],
-    link: "https://instagram.com/socialmediahandlewithpallavi",
-    linkLabel: "View Reel Samples"
-  },
-  {
-    id: "proj-6",
-    title: "Educational Institute Growth Funnel",
-    category: "meta-ads",
-    categoryLabel: "Growth & Ads",
-    metric: "320+ Qualified Leads",
-    description: "Designed multi-tier Meta Ad funnels and landing conversion pages for regional coaching and educational academies, delivering high-intent student inquiries within a 30-day enrollment drive.",
-    tags: ["Lead Generation", "WhatsApp Direct Ads", "Conversion Rate", "Geo-Targeting"],
-    link: "#contact",
-    linkLabel: "Consult on Funnel"
-  }
+// 1. Data Definitions
+const HEADLINES_15 = [
+  "Turn Your Social Media Into Daily Paying Customers & Leads",
+  "Stop Wasting Hours on Videos That Never Bring Clients",
+  "We Plan, Shoot & Edit Your Content While You Run Business",
+  "Get Predictable Customer Enquiries Without Complicated Tech Or Big Budgets",
+  "From Zero Views to Real Walk-in Enquiries in 30 Days",
+  "Look Like a Category Leader in Your City or Niche",
+  "Convert Silent Profile Lurkers Into High-Paying Clients Fast",
+  "High-Quality Reels & Carousels Written and Edited For You",
+  "Grow Your Brand With Clear Strategy, Consistency, and Real Impact",
+  "Get Direct WhatsApp Enquiries Every Single Week On Autopilot",
+  "Dominate Instagram, YouTube Shorts, and Facebook With Done-For-You Marketing",
+  "Never Worry What to Post Tomorrow — Complete Done-For-You Content",
+  "Build Unshakable Trust & Authority That Makes Clients Choose You",
+  "Scale Your Revenue and Customer Base Without Feeling Overwhelmed",
+  "Ideas. Strategy. Visibility. Growth. Everything Handled by Impact Digital"
 ];
 
-const STORAGE_KEYS = {
-  PROJECTS: "pallavi_portfolio_projects_v1",
-  ADMIN_PWD: "pallavi_portfolio_admin_pwd_v1",
-  ADMIN_SESSION: "pallavi_portfolio_admin_session_v1"
+const CTAS_20 = [
+  "Start My Growth Today",
+  "Book Free Strategy Call",
+  "Claim ₹6,000 Free Bonus",
+  "Get More Customer Enquiries",
+  "Speak With Our Strategist",
+  "Choose My Growth Plan",
+  "Send WhatsApp Enquiry Now",
+  "Lock My Month's Slot",
+  "Transform My Social Media",
+  "Get Daily Paying Clients",
+  "Stop Posting In The Dark",
+  "Yes, Build My Brand",
+  "Claim Free Business Audit",
+  "Start 3-Month Growth Sprint",
+  "Upgrade To Gold Plan",
+  "Speak With Pallavi Gupta",
+  "Consult Coach Sanjeev Jaiswal",
+  "Chat With Impact Team",
+  "Scale With Done-For-You Media",
+  "Claim Limited Onboarding Spot"
+];
+
+const DEFAULT_PACKAGES = {
+  premium: { name: "PREMIUM", monthly: 3000, quarterly: 2700, tag: "Online pehchaan ki shuruaat" },
+  gold: { name: "GOLD (Most Popular)", monthly: 5000, quarterly: 4500, tag: "Growth aur enquiries" },
+  diamond: { name: "DIAMOND", monthly: 10000, quarterly: 9000, tag: "Poora brand aur business growth" }
 };
 
-const DEFAULT_ADMIN_PASSWORD = "pallavi2026";
+const TEAM_CONTACTS = {
+  sanjeev: { name: "Sanjeev Jaiswal", phone: "+917307303355", role: "Mentor, AI & Business Coach" },
+  pallavi: { name: "Pallavi Gupta", phone: "+917006181540", role: "Social Media Strategist & Partner" },
+  jasmine: { name: "Jasmine Kaur", phone: "+918899722256", role: "Content & Reel Strategist" },
+  sagar: { name: "Sagar Chandrabhash", phone: "+916006886434", role: "Growth & Video Specialist" }
+};
 
-// State
-let projectsData = [];
-let activeCategory = "all";
+let currentHeadlineIndex = 0;
+let isQuarterly = false;
+let currentCTAText = CTAS_20[0];
 
-// --------------------------------------------------------------------------
-// Initialization & Data Store
-// --------------------------------------------------------------------------
-function initProjectStore() {
-  const savedProjects = localStorage.getItem(STORAGE_KEYS.PROJECTS);
-  if (savedProjects) {
-    try {
-      projectsData = JSON.parse(savedProjects);
-    } catch (e) {
-      console.error("Failed to parse saved projects, resetting to defaults", e);
-      projectsData = [...DEFAULT_PROJECTS];
+// Initialize on DOM load
+document.addEventListener("DOMContentLoaded", () => {
+  initHeadlines();
+  initCTASwitcher();
+  initPricingToggle();
+  initFAQs();
+  initLeadForm();
+  initAdminPanel();
+  initUrgencyCountdown();
+  initMobileNav();
+});
+
+// Toast notification helper
+function showToast(message) {
+  let toast = document.getElementById("toastNotice");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toastNotice";
+    toast.className = "toast-notice";
+    document.body.appendChild(toast);
+  }
+  toast.innerText = message;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3200);
+}
+
+// ==========================================================================
+// 1. HEADLINE ROTATOR & INTERACTIVE SWITCHER
+// ==========================================================================
+function initHeadlines() {
+  const headlineEl = document.getElementById("heroMainHeadline");
+  const pillsContainer = document.getElementById("hookPillsContainer");
+  const counterEl = document.getElementById("hookCounter");
+
+  if (!headlineEl || !pillsContainer) return;
+
+  // Render 15 pills
+  pillsContainer.innerHTML = "";
+  HEADLINES_15.forEach((hook, idx) => {
+    const pill = document.createElement("button");
+    pill.className = `hook-pill ${idx === 0 ? "active" : ""}`;
+    pill.innerText = `Hook #${idx + 1}: ${hook.substring(0, 24)}...`;
+    pill.title = hook;
+    pill.addEventListener("click", () => {
+      setHeadline(idx);
+    });
+    pillsContainer.appendChild(pill);
+  });
+
+  // Auto rotation every 6 seconds
+  setInterval(() => {
+    const nextIdx = (currentHeadlineIndex + 1) % HEADLINES_15.length;
+    setHeadline(nextIdx);
+  }, 6000);
+
+  function setHeadline(idx) {
+    currentHeadlineIndex = idx;
+    headlineEl.style.opacity = "0";
+    headlineEl.style.transform = "translateY(8px)";
+    setTimeout(() => {
+      headlineEl.innerText = HEADLINES_15[idx];
+      headlineEl.style.opacity = "1";
+      headlineEl.style.transform = "translateY(0)";
+    }, 200);
+
+    if (counterEl) {
+      counterEl.innerText = `${idx + 1} of 15 Hook Variations`;
     }
-  } else {
-    projectsData = [...DEFAULT_PROJECTS];
-    localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projectsData));
-  }
 
-  // Ensure default password exists
-  if (!localStorage.getItem(STORAGE_KEYS.ADMIN_PWD)) {
-    localStorage.setItem(STORAGE_KEYS.ADMIN_PWD, DEFAULT_ADMIN_PASSWORD);
+    const pills = pillsContainer.querySelectorAll(".hook-pill");
+    pills.forEach((p, i) => {
+      p.classList.toggle("active", i === idx);
+    });
   }
-
-  renderProjects();
 }
 
-// --------------------------------------------------------------------------
-// Projects Rendering & Category Filtering
-// --------------------------------------------------------------------------
-function renderProjects() {
-  const grid = document.getElementById("projects-grid");
-  if (!grid) return;
+// ==========================================================================
+// 2. 20 STRONG CTAs SWITCHER & WHATSAPP DISPATCHER
+// ==========================================================================
+function initCTASwitcher() {
+  const ctaContainer = document.getElementById("ctaGrid20");
+  const mainBtn = document.getElementById("primaryCtaTrigger");
+  const heroBtn = document.getElementById("heroCtaBtn");
 
-  const filtered = activeCategory === "all"
-    ? projectsData
-    : projectsData.filter(p => p.category === activeCategory);
+  if (!ctaContainer) return;
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1.5rem; background: #FFFFFF; border-radius: var(--radius-xl); border: 1px dashed var(--border-medium);">
-        <i class="fas fa-folder-open" style="font-size: 2.5rem; color: var(--gold-primary); margin-bottom: 1rem;"></i>
-        <h4 style="font-size: 1.25rem; color: var(--navy-primary); margin-bottom: 0.5rem;">No projects found in this category</h4>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">Select another category or add a project from the Admin Manager.</p>
-      </div>
-    `;
-    return;
-  }
+  ctaContainer.innerHTML = "";
+  CTAS_20.forEach((cta, idx) => {
+    const chip = document.createElement("button");
+    chip.className = `cta-chip ${idx === 0 ? "active" : ""}`;
+    chip.innerText = cta;
+    chip.addEventListener("click", () => {
+      currentCTAText = cta;
+      ctaContainer.querySelectorAll(".cta-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      
+      if (mainBtn) mainBtn.innerHTML = `<span>${cta}</span> ➔`;
+      if (heroBtn) heroBtn.innerHTML = `<span>${cta}</span> ➔`;
 
-  grid.innerHTML = filtered.map(p => `
-    <article class="project-card" data-category="${p.category}" id="${p.id}">
-      <div class="project-card-header">
-        <span class="project-category-tag">${p.categoryLabel || p.category}</span>
-        ${p.metric ? `<span class="project-metric-badge">${p.metric}</span>` : ""}
-      </div>
-      <div class="project-card-body">
-        <h3 class="project-title">${p.title}</h3>
-        <p class="project-desc">${p.description}</p>
-        <div class="project-tags">
-          ${(p.tags || []).map(tag => `<span class="tech-tag">${tag}</span>`).join("")}
-        </div>
-        <div class="project-card-footer">
-          <a href="${p.link || '#contact'}" class="project-link-btn" ${p.link && p.link.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-            <span>${p.linkLabel || 'View Details'}</span>
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-      </div>
-    </article>
-  `).join("");
+      showToast(`CTA Selected: "${cta}"`);
+    });
+    ctaContainer.appendChild(chip);
+  });
 }
 
-function setupProjectFilters() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.getAttribute("data-filter");
-      renderProjects();
+// Function to open WhatsApp directly with selected package / CTA
+function openWhatsAppAction(packageChosen = "Gold Plan", customMsg = "") {
+  const phone = "917006181540"; // Pallavi Gupta / Impact Digital Lead Desk
+  const ctaAction = currentCTAText || "Start My Growth Today";
+  const defaultText = `Hello Impact Digital Team! 👋%0A%0AI want to ${ctaAction}.%0AInterested in: *${packageChosen}*%0APlease share details and free business consultation availability.`;
+  const textToSend = customMsg ? encodeURIComponent(customMsg) : defaultText;
+  window.open(`https://wa.me/${phone}?text=${textToSend}`, "_blank");
+}
+
+// ==========================================================================
+// 3. PRICING & QUARTERLY TOGGLE
+// ==========================================================================
+function initPricingToggle() {
+  const toggle = document.getElementById("pricingSwitch");
+  const labelMonthly = document.getElementById("labelMonthly");
+  const labelQuarterly = document.getElementById("labelQuarterly");
+
+  if (!toggle) return;
+
+  toggle.addEventListener("click", () => {
+    isQuarterly = !isQuarterly;
+    toggle.classList.toggle("active", isQuarterly);
+    if (labelMonthly) labelMonthly.classList.toggle("active", !isQuarterly);
+    if (labelQuarterly) labelQuarterly.classList.toggle("active", isQuarterly);
+    updatePricingCards();
+  });
+}
+
+function updatePricingCards() {
+  const premiumPrice = document.getElementById("pricePremium");
+  const goldPrice = document.getElementById("priceGold");
+  const diamondPrice = document.getElementById("priceDiamond");
+
+  const plans = getSavedPackages();
+
+  if (premiumPrice) premiumPrice.innerText = isQuarterly ? plans.premium.quarterly.toLocaleString() : plans.premium.monthly.toLocaleString();
+  if (goldPrice) goldPrice.innerText = isQuarterly ? plans.gold.quarterly.toLocaleString() : plans.gold.monthly.toLocaleString();
+  if (diamondPrice) diamondPrice.innerText = isQuarterly ? plans.diamond.quarterly.toLocaleString() : plans.diamond.monthly.toLocaleString();
+}
+
+function getSavedPackages() {
+  const saved = localStorage.getItem("impact_packages");
+  if (saved) {
+    try {
+      return JSON.parse(saved);
+    } catch (e) {
+      return DEFAULT_PACKAGES;
+    }
+  }
+  return DEFAULT_PACKAGES;
+}
+
+// ==========================================================================
+// 4. FAQ ACCORDION
+// ==========================================================================
+function initFAQs() {
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach(item => {
+    const question = item.querySelector(".faq-question");
+    question.addEventListener("click", () => {
+      const isOpen = item.classList.contains("active");
+      faqItems.forEach(i => i.classList.remove("active"));
+      if (!isOpen) {
+        item.classList.add("active");
+      }
     });
   });
 }
 
-// --------------------------------------------------------------------------
-// Interactive Contact Form (WhatsApp / Email Router)
-// --------------------------------------------------------------------------
-function setupContactForm() {
-  const form = document.getElementById("portfolio-contact-form");
-  const btnWhatsApp = document.getElementById("btn-send-whatsapp");
-  const btnEmail = document.getElementById("btn-send-email");
-
+// ==========================================================================
+// 5. LEAD FORM & LOCALSTORAGE HANDLER
+// ==========================================================================
+function initLeadForm() {
+  const form = document.getElementById("leadCaptureForm");
   if (!form) return;
 
-  function getFormData() {
-    const name = document.getElementById("client-name").value.trim();
-    const email = document.getElementById("client-email").value.trim();
-    const phone = document.getElementById("client-phone").value.trim();
-    const service = document.getElementById("client-service").value;
-    const message = document.getElementById("client-message").value.trim();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("leadName").value.trim();
+    const phone = document.getElementById("leadPhone").value.trim();
+    const business = document.getElementById("leadBusiness").value.trim();
+    const plan = document.getElementById("leadPlan").value;
+    const message = document.getElementById("leadMessage").value.trim();
 
-    if (!name) {
-      showToast("Please enter your name", false);
-      document.getElementById("client-name").focus();
-      return null;
-    }
-    if (!message) {
-      showToast("Please tell us about your project/goals", false);
-      document.getElementById("client-message").focus();
-      return null;
+    if (!name || !phone) {
+      showToast("Please provide your Name and WhatsApp phone number.");
+      return;
     }
 
-    return { name, email, phone, service, message };
+    const newLead = {
+      id: "LEAD-" + Date.now(),
+      name,
+      phone,
+      business: business || "Not specified",
+      plan,
+      message: message || "No extra note",
+      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      status: "New"
+    };
+
+    // Save into localStorage
+    const existing = JSON.parse(localStorage.getItem("impact_digital_leads") || "[]");
+    existing.unshift(newLead);
+    localStorage.setItem("impact_digital_leads", JSON.stringify(existing));
+
+    showToast("🎉 Details received! Opening WhatsApp to connect...");
+
+    // Format WhatsApp message
+    const waMessage = `*New Growth Inquiry — Impact Digital*%0A%0A👤 *Name:* ${name}%0A📱 *Phone:* ${phone}%0A🏢 *Business/Niche:* ${business}%0A📦 *Selected Plan:* ${plan}%0A💬 *Message:* ${message}%0A%0A_Sent via Impact Digital Official Website_`;
+    
+    setTimeout(() => {
+      window.open(`https://wa.me/917006181540?text=${waMessage}`, "_blank");
+      form.reset();
+    }, 1000);
+  });
+}
+
+// ==========================================================================
+// 6. URGENCY COUNTDOWN & SPOTS REMAINING
+// ==========================================================================
+function initUrgencyCountdown() {
+  const spotsEl = document.getElementById("remainingSlotsBadge");
+  const timerEl = document.getElementById("announcementTimer");
+
+  let remaining = localStorage.getItem("impact_spots_left") || "3";
+  if (spotsEl) spotsEl.innerText = `Only ${remaining} Onboarding Slots Remaining`;
+
+  // Countdown timer for end of month
+  if (timerEl) {
+    function updateTimer() {
+      const now = new Date();
+      const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+      const diff = endOfMonth - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        timerEl.innerText = `${days}d ${hours}h ${mins}m left`;
+      } else {
+        timerEl.innerText = "New Batch Enrolling";
+      }
+    }
+    updateTimer();
+    setInterval(updateTimer, 60000);
   }
+}
 
-  // Send via WhatsApp Direct
-  if (btnWhatsApp) {
-    btnWhatsApp.addEventListener("click", (e) => {
-      e.preventDefault();
-      const data = getFormData();
-      if (!data) return;
+// ==========================================================================
+// 7. UPI COPY TO CLIPBOARD
+// ==========================================================================
+function copyUPIId() {
+  const upiId = "pallavisharma204@okhdfcbank";
+  navigator.clipboard.writeText(upiId).then(() => {
+    showToast("✅ UPI ID Copied: " + upiId);
+  }).catch(() => {
+    showToast("UPI ID: " + upiId);
+  });
+}
 
-      const whatsappText = 
-`Hello Pallavi! 👋
-I would like to inquire about your services via your portfolio website.
-
-*Name:* ${data.name}
-*Email:* ${data.email || 'Not provided'}
-*Phone/WhatsApp:* ${data.phone || 'Not provided'}
-*Service Interest:* ${data.service}
-
-*Project Details / Goals:*
-${data.message}
-
-Looking forward to connecting with you!`;
-
-      const encodedText = encodeURIComponent(whatsappText);
-      const whatsappUrl = `https://wa.me/917006181540?text=${encodedText}`;
-      
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      showToast("Opening WhatsApp conversation...");
+// ==========================================================================
+// 8. MOBILE NAV TOGGLE
+// ==========================================================================
+function initMobileNav() {
+  const toggleBtn = document.getElementById("navToggleBtn");
+  const navLinks = document.getElementById("navLinksMenu");
+  if (toggleBtn && navLinks) {
+    toggleBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
     });
-  }
-
-  // Send via Official Email
-  if (btnEmail) {
-    btnEmail.addEventListener("click", (e) => {
-      e.preventDefault();
-      const data = getFormData();
-      if (!data) return;
-
-      const subject = encodeURIComponent(`Project Inquiry: ${data.service} - ${data.name}`);
-      const body = encodeURIComponent(
-`Hi Pallavi,
-
-I am interested in collaborating on a digital project.
-
-Client Name: ${data.name}
-Email: ${data.email || 'Not provided'}
-Phone/WhatsApp: ${data.phone || 'Not provided'}
-Service: ${data.service}
-
-Project Scope & Goals:
-${data.message}
-
-Best regards,
-${data.name}`
-      );
-
-      const mailtoUrl = `mailto:pallavisharma204@gmail.com?subject=${subject}&body=${body}`;
-      window.location.href = mailtoUrl;
-      showToast("Opening your email client...");
+    navLinks.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => navLinks.classList.remove("open"));
     });
   }
 }
 
-// --------------------------------------------------------------------------
-// Password-Protected Admin Project Manager
-// --------------------------------------------------------------------------
-function setupAdminManager() {
-  const openBtn = document.getElementById("btn-open-admin");
-  const modal = document.getElementById("admin-modal");
-  const closeBtn = document.getElementById("btn-close-admin");
+// ==========================================================================
+// 9. PASSWORD-PROTECTED ADMIN PANEL
+// ==========================================================================
+function initAdminPanel() {
+  const adminModal = document.getElementById("adminModalOverlay");
+  const openBtn = document.getElementById("openAdminBtn");
+  const closeBtn = document.getElementById("closeAdminBtn");
+  const loginForm = document.getElementById("adminLoginForm");
+  const dashboard = document.getElementById("adminDashboardView");
+  const loginView = document.getElementById("adminLoginView");
 
-  const loginView = document.getElementById("admin-login-view");
-  const dashboardView = document.getElementById("admin-dashboard-view");
-  const loginForm = document.getElementById("admin-login-form");
-  const pwdInput = document.getElementById("admin-password-input");
+  if (!adminModal) return;
 
-  const logoutBtn = document.getElementById("btn-admin-logout");
-  const addProjectForm = document.getElementById("admin-add-project-form");
-  const resetDefaultsBtn = document.getElementById("btn-reset-projects");
-
-  if (!modal) return;
-
-  function updateView() {
-    const isAuthed = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === "true";
-    if (isAuthed) {
-      loginView.style.display = "none";
-      dashboardView.style.display = "block";
-      renderAdminProjectList();
-    } else {
-      loginView.style.display = "block";
-      dashboardView.style.display = "none";
-      if (pwdInput) pwdInput.value = "";
-    }
+  if (openBtn) {
+    openBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      adminModal.classList.add("active");
+      // Check if already logged in this session
+      if (sessionStorage.getItem("impact_admin_auth") === "true") {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+    });
   }
 
-  function openModal() {
-    updateView();
-    modal.classList.add("active");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      adminModal.classList.remove("active");
+    });
   }
 
-  function closeModal() {
-    modal.classList.remove("active");
-  }
-
-  if (openBtn) openBtn.addEventListener("click", openModal);
-  if (closeBtn) closeBtn.addEventListener("click", closeModal);
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("active")) {
-      closeModal();
-    }
-  });
-
-  // Handle Authentication
   if (loginForm) {
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const enteredPwd = pwdInput.value.trim();
-      const masterPwd = localStorage.getItem(STORAGE_KEYS.ADMIN_PWD) || DEFAULT_ADMIN_PASSWORD;
-
-      if (enteredPwd === masterPwd) {
-        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, "true");
-        showToast("Authenticated! Welcome to Admin Studio.");
-        updateView();
+      const pass = document.getElementById("adminPasswordInput").value;
+      if (pass === "impact2026" || pass === "admin123") {
+        sessionStorage.setItem("impact_admin_auth", "true");
+        showDashboard();
+        showToast("🔓 Welcome, Impact Digital Administrator!");
       } else {
-        showToast("Incorrect admin password. (Default is pallavi2026)", false);
-        pwdInput.focus();
+        showToast("❌ Incorrect Password. Access Denied.");
       }
     });
   }
 
-  // Handle Logout
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
-      showToast("Signed out of Admin Manager");
-      updateView();
-    });
+  function showLogin() {
+    if (loginView) loginView.style.display = "block";
+    if (dashboard) dashboard.style.display = "none";
   }
 
-  // Render Admin Projects List for Deletion
-  function renderAdminProjectList() {
-    const list = document.getElementById("admin-project-list");
-    if (!list) return;
-
-    list.innerHTML = projectsData.map((p, idx) => `
-      <div class="project-admin-item">
-        <div class="project-admin-item-info">
-          <h5>${p.title}</h5>
-          <span>${p.categoryLabel || p.category} ${p.metric ? '• ' + p.metric : ''}</span>
-        </div>
-        <button type="button" class="btn-del-project" data-id="${p.id}">
-          <i class="fas fa-trash-can"></i> Delete
-        </button>
-      </div>
-    `).join("");
-
-    // Attach delete listeners
-    list.querySelectorAll(".btn-del-project").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-id");
-        deleteProject(id);
-      });
-    });
+  function showDashboard() {
+    if (loginView) loginView.style.display = "none";
+    if (dashboard) dashboard.style.display = "block";
+    renderAdminData();
   }
 
-  function deleteProject(id) {
-    if (confirm("Are you sure you want to remove this project?")) {
-      projectsData = projectsData.filter(p => p.id !== id);
-      localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projectsData));
-      renderAdminProjectList();
-      renderProjects();
-      showToast("Project removed successfully!");
-    }
-  }
-
-  // Add New Project Form Submission
-  if (addProjectForm) {
-    addProjectForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("new-proj-title").value.trim();
-      const category = document.getElementById("new-proj-category").value;
-      const categoryLabel = document.getElementById("new-proj-category").selectedOptions[0].text;
-      const metric = document.getElementById("new-proj-metric").value.trim();
-      const description = document.getElementById("new-proj-desc").value.trim();
-      const tagsRaw = document.getElementById("new-proj-tags").value.trim();
-      const link = document.getElementById("new-proj-link").value.trim();
-      const linkLabel = document.getElementById("new-proj-link-label").value.trim() || "View Project";
-
-      if (!title || !description) {
-        showToast("Please provide both title and description", false);
-        return;
-      }
-
-      const tags = tagsRaw.split(",").map(t => t.trim()).filter(Boolean);
-
-      const newProj = {
-        id: "proj-" + Date.now(),
-        title,
-        category,
-        categoryLabel,
-        metric,
-        description,
-        tags: tags.length ? tags : ["Digital Project"],
-        link: link || "#contact",
-        linkLabel
-      };
-
-      projectsData.unshift(newProj);
-      localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projectsData));
-
-      addProjectForm.reset();
-      renderAdminProjectList();
-      renderProjects();
-      showToast("New project published to portfolio!");
-    });
-  }
-
-  // Reset to Defaults
-  if (resetDefaultsBtn) {
-    resetDefaultsBtn.addEventListener("click", () => {
-      if (confirm("Reset all projects back to Pallavi's default showcase?")) {
-        projectsData = [...DEFAULT_PROJECTS];
-        localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projectsData));
-        renderAdminProjectList();
-        renderProjects();
-        showToast("Restored default verified showcase!");
-      }
-    });
-  }
-
-  // Admin Tab Navigation
+  // Setup Tab buttons
   const tabBtns = document.querySelectorAll(".admin-tab-btn");
   tabBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       tabBtns.forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
-      const targetId = btn.getAttribute("data-tab");
-      const targetPanel = document.getElementById(targetId);
-      if (targetPanel) targetPanel.classList.add("active");
+      const target = btn.dataset.tab;
+      document.querySelectorAll(".admin-tab-content").forEach(c => c.style.display = "none");
+      const targetContent = document.getElementById(target);
+      if (targetContent) targetContent.style.display = "block";
     });
   });
-
-  // Change Password Form
-  const changePwdForm = document.getElementById("admin-change-password-form");
-  if (changePwdForm) {
-    changePwdForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const currentPwd = document.getElementById("admin-current-pwd").value;
-      const newPwd = document.getElementById("admin-new-pwd").value.trim();
-      const storedPwd = localStorage.getItem(STORAGE_KEYS.ADMIN_PWD) || DEFAULT_ADMIN_PASSWORD;
-
-      if (currentPwd !== storedPwd) {
-        showToast("Current password is incorrect", false);
-        return;
-      }
-      if (newPwd.length < 4) {
-        showToast("New password must be at least 4 characters", false);
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEYS.ADMIN_PWD, newPwd);
-      changePwdForm.reset();
-      showToast("Admin password updated successfully!");
-    });
-  }
 }
 
-// --------------------------------------------------------------------------
-// Navigation, Sticky Header, & Mobile Menu
-// --------------------------------------------------------------------------
-function setupNavigation() {
-  const header = document.getElementById("site-header");
-  const mobileToggle = document.getElementById("mobile-toggle");
-  const navMenu = document.getElementById("nav-menu");
-  const navLinks = document.querySelectorAll(".nav-link");
+function renderAdminData() {
+  const leads = JSON.parse(localStorage.getItem("impact_digital_leads") || "[]");
+  const totalLeadsEl = document.getElementById("adminTotalLeads");
+  const popularPlanEl = document.getElementById("adminPopularPlan");
+  const leadsTbody = document.getElementById("adminLeadsTbody");
 
-  // Sticky header on scroll
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 30) {
-      header.classList.add("scrolled");
+  if (totalLeadsEl) totalLeadsEl.innerText = leads.length;
+
+  // Plan frequency
+  const counts = { PREMIUM: 0, GOLD: 0, DIAMOND: 0 };
+  leads.forEach(l => {
+    if (l.plan && l.plan.toUpperCase().includes("PREMIUM")) counts.PREMIUM++;
+    else if (l.plan && l.plan.toUpperCase().includes("GOLD")) counts.GOLD++;
+    else if (l.plan && l.plan.toUpperCase().includes("DIAMOND")) counts.DIAMOND++;
+  });
+  let topPlan = "GOLD (₹5,000)";
+  if (counts.DIAMOND > counts.GOLD) topPlan = "DIAMOND (₹10,000)";
+  if (popularPlanEl) popularPlanEl.innerText = topPlan;
+
+  // Render Table
+  if (leadsTbody) {
+    if (leads.length === 0) {
+      leadsTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2rem; color: #888;">No inquiries yet. Incoming submissions will appear here live.</td></tr>`;
     } else {
-      header.classList.remove("scrolled");
+      leadsTbody.innerHTML = leads.map((lead, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(lead.name)}</strong><br><small style="color:#888;">${lead.timestamp}</small></td>
+          <td><a href="tel:${escapeHtml(lead.phone)}" style="color:#ff5a00;">${escapeHtml(lead.phone)}</a></td>
+          <td><span class="badge badge-fire">${escapeHtml(lead.plan)}</span></td>
+          <td>${escapeHtml(lead.business)}</td>
+          <td>
+            <a href="https://wa.me/${lead.phone.replace(/[^0-9]/g, '')}" target="_blank" class="btn btn-sm btn-whatsapp" style="padding:0.25rem 0.65rem; font-size:0.75rem;">WhatsApp</a>
+            <button onclick="deleteLead('${lead.id}')" style="background:#222; border:1px solid #444; color:#ff4444; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.75rem; cursor:pointer; margin-left:4px;">Del</button>
+          </td>
+        </tr>
+      `).join("");
     }
-    highlightActiveNav();
-  });
-
-  // Mobile menu toggle
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener("click", () => {
-      navMenu.classList.toggle("open");
-      const icon = mobileToggle.querySelector("i");
-      if (navMenu.classList.contains("open")) {
-        icon.className = "fas fa-xmark";
-      } else {
-        icon.className = "fas fa-bars";
-      }
-    });
-  }
-
-  // Close mobile menu on link click
-  navLinks.forEach(link => {
-    link.addEventListener("click", () => {
-      if (navMenu) navMenu.classList.remove("open");
-      if (mobileToggle) {
-        const icon = mobileToggle.querySelector("i");
-        if (icon) icon.className = "fas fa-bars";
-      }
-    });
-  });
-
-  // Scroll spy highlight active link
-  function highlightActiveNav() {
-    const sections = document.querySelectorAll("section[id]");
-    const scrollPos = window.scrollY + 120;
-
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute("id");
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === `#${id}`) {
-            link.classList.add("active");
-          }
-        });
-      }
-    });
   }
 }
 
-// --------------------------------------------------------------------------
-// Image Fallback Handler for Headshot
-// --------------------------------------------------------------------------
-function setupImageFallback() {
-  const portrait = document.getElementById("pallavi-portrait");
-  const fallback = document.getElementById("portrait-fallback");
+function deleteLead(id) {
+  let leads = JSON.parse(localStorage.getItem("impact_digital_leads") || "[]");
+  leads = leads.filter(l => l.id !== id);
+  localStorage.setItem("impact_digital_leads", JSON.stringify(leads));
+  renderAdminData();
+  showToast("Lead removed.");
+}
 
-  if (!portrait || !fallback) return;
-
-  portrait.addEventListener("error", () => {
-    console.warn("Portrait image at ./assets/pallavi-gupta.jpg could not be loaded. Showing editorial monogram fallback.");
-    portrait.style.display = "none";
-    fallback.classList.add("active");
+function exportLeadsCSV() {
+  const leads = JSON.parse(localStorage.getItem("impact_digital_leads") || "[]");
+  if (leads.length === 0) {
+    showToast("No leads available to export.");
+    return;
+  }
+  let csv = "ID,Name,Phone,Plan,Business,Message,Timestamp\n";
+  leads.forEach(l => {
+    csv += `"${l.id}","${l.name}","${l.phone}","${l.plan}","${l.business}","${l.message.replace(/"/g, '""')}","${l.timestamp}"\n`;
   });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `impact_digital_leads_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast("📥 Exported leads to CSV!");
 }
 
-// --------------------------------------------------------------------------
-// Toast Notification Utility
-// --------------------------------------------------------------------------
-function showToast(message, isSuccess = true) {
-  const toast = document.getElementById("site-toast");
-  const toastMsg = document.getElementById("toast-message");
-  const toastIcon = document.getElementById("toast-icon");
-  if (!toast) return;
-
-  toastMsg.textContent = message;
-  toastIcon.className = isSuccess ? "fas fa-circle-check" : "fas fa-circle-exclamation";
-  toastIcon.style.color = isSuccess ? "var(--gold-primary)" : "#EF4444";
-
-  toast.classList.add("active");
-  setTimeout(() => {
-    toast.classList.remove("active");
-  }, 3800);
+function saveAdminSlots() {
+  const input = document.getElementById("adminSlotsInput");
+  if (input && input.value) {
+    localStorage.setItem("impact_spots_left", input.value);
+    initUrgencyCountdown();
+    showToast("✅ Onboarding slots updated!");
+  }
 }
 
-// --------------------------------------------------------------------------
-// DOM Ready Bootstrap
-// --------------------------------------------------------------------------
-document.addEventListener("DOMContentLoaded", () => {
-  initProjectStore();
-  setupProjectFilters();
-  setupContactForm();
-  setupAdminManager();
-  setupNavigation();
-  setupImageFallback();
-});
+function escapeHtml(str) {
+  if (!str) return "";
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}

@@ -3,929 +3,1313 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pallavi Gupta | Social Media Strategist, Digital Marketer & Developer</title>
+  <title>Impact Digital — We Create Impact, You See Growth | Social Media & Digital Marketing Agency</title>
+  <meta name="description" content="Impact Digital is a done-for-you social media growth agency for Indian business owners, coaches, and creators. We handle profile optimization, viral reel editing, daily posting, and WhatsApp leads.">
+  <meta name="keywords" content="Impact Digital, Social Media Agency India, Instagram Reel Editing, Business Growth, Lead Generation, Pallavi Gupta, Sanjeev Jaiswal, Jammu">
   
-  <!-- Primary Meta Tags -->
-  <meta name="title" content="Pallavi Gupta | Social Media Strategist, Digital Marketer & Developer">
-  <meta name="description" content="MBA graduate from Lovely Professional University (LPU) and certified AI practitioner with 4+ years of hands-on experience scaling brands through high-converting Meta Ads, scroll-stopping video editing, social media management, and custom web/app development.">
-  <meta name="keywords" content="Pallavi Gupta, Social Media Strategist, Digital Marketer, Video Editor, Web Developer, Meta Ads Expert, Impact Digital, LPU MBA, AI Practitioner, Jammu India">
-  <meta name="author" content="Pallavi Gupta">
-  <meta name="theme-color" content="#0F172A">
-  <link rel="canonical" href="https://portfolio-eight-phi-94.vercel.app/">
-
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph -->
+  <meta property="og:title" content="Impact Digital — We Create Impact, You See Growth">
+  <meta property="og:description" content="Done-for-you social media growth, high-converting video editing, and lead generation packages starting at ₹3,000/month.">
+  <meta property="og:image" content="./assets/logo.jpg">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://portfolio-eight-phi-94.vercel.app/">
-  <meta property="og:title" content="Pallavi Gupta | Social Media Strategist, Digital Marketer & Developer">
-  <meta property="og:description" content="MBA graduate from Lovely Professional University (LPU) and certified AI practitioner with 4+ years scaling brands with Meta Ads, video editing, and custom web/app development.">
-  <meta property="og:image" content="./assets/pallavi-gupta.jpg">
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://portfolio-eight-phi-94.vercel.app/">
-  <meta property="twitter:title" content="Pallavi Gupta | Social Media Strategist, Digital Marketer & Developer">
-  <meta property="twitter:description" content="MBA graduate from LPU & Certified AI practitioner with 4+ years of hands-on experience scaling brands through digital marketing and web development.">
-  <meta property="twitter:image" content="./assets/pallavi-gupta.jpg">
-
-  <!-- Favicon Monogram -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' font-size='48' font-family='sans-serif' font-weight='bold' fill='%23C28E36' text-anchor='middle'>PG</text></svg>">
-
-  <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (Body) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- Custom Stylesheet -->
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Site Navigation Header -->
-  <header class="site-header" id="site-header">
+  <!-- ==========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================== -->
+  <div class="announcement-bar">
+    <span class="announcement-badge">LIMITED SLOTS</span>
+    <span>Current Onboarding Batch: <strong id="remainingSlotsBadge" class="text-white">Only 3 Slots Left</strong> — Includes ₹6,000 Bonus Bundle Free!</span>
+    <span class="announcement-timer" id="announcementTimer">Batch closing soon</span>
+  </div>
+
+  <!-- ==========================================================================
+       STICKY NAVBAR
+       ========================================================================== -->
+  <nav class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="#hero" class="nav-brand" aria-label="Pallavi Gupta Portfolio Home">
-        <div class="brand-monogram">PG</div>
-        <div class="brand-details">
-          <span class="brand-name">PALLAVI GUPTA</span>
-          <span class="brand-title">Strategist & Developer</span>
+      <a href="#hero" class="nav-brand">
+        <img src="./assets/logo.jpg" alt="Impact Digital Logo" class="nav-logo" onerror="this.src='./assets/image_ffba42.jpg'">
+        <div class="nav-brand-text">
+          <span class="brand-name">IMPACT <span class="text-orange">DIGITAL</span></span>
+          <span class="brand-subtext">IDEAS • STRATEGY • VISIBILITY • GROWTH</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
-        <a href="#hero" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Expertise</a>
-        <a href="#projects" class="nav-link">Featured Work</a>
-        <a href="#testimonials" class="nav-link">Results</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
+      <button class="nav-toggle" id="navToggleBtn" aria-label="Toggle navigation">☰</button>
 
-      <!-- Navigation Actions -->
+      <ul class="nav-links" id="navLinksMenu">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#problem" class="nav-link">Why Us</a></li>
+        <li><a href="#features" class="nav-link">Deliverables</a></li>
+        <li><a href="#audience" class="nav-link">Who It's For</a></li>
+        <li><a href="#pricing" class="nav-link">Packages</a></li>
+        <li><a href="#team" class="nav-link">Team</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#faq" class="nav-link">FAQs</a></li>
+      </ul>
+
       <div class="nav-actions">
-        <a href="https://wa.me/917006181540" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
-          <i class="fab fa-whatsapp"></i>
-          <span>Let's Talk</span>
-        </a>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
-          <i class="fas fa-bars"></i>
-        </button>
+        <a href="#contact" class="btn btn-sm btn-primary">Get Started</a>
+        <a href="#admin" id="openAdminBtn" class="btn btn-sm btn-secondary" title="Agency Admin Panel">Admin 🔒</a>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
-    <!-- ====================================================================
-         Hero Section
-         ==================================================================== -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>Available for Strategy, Ads & Development Projects</span>
-          </div>
+  <!-- ==========================================================================
+       SECTION 1: HEADLINE (HOOK STATEMENT & 15 BENEFIT HEADLINES)
+       ========================================================================== -->
+  <section class="hero" id="hero">
+    <div class="container hero-content">
+      <div class="hero-badge-wrap">
+        <span class="badge badge-fire badge-glow">🔥 DONE-FOR-YOU SOCIAL MEDIA GROWTH FOR INDIAN BUSINESSES</span>
+      </div>
 
-          <h1 class="hero-headline">
-            Transforming Digital Presence Into <span class="highlight-text">High-Growth Revenue.</span>
-          </h1>
+      <div class="hero-headline-rotator">
+        <h1 class="hero-main-title" id="heroMainHeadline">
+          Turn Your Social Media Into Daily Paying Customers & Leads
+        </h1>
+      </div>
 
-          <p class="hero-summary">
-            MBA graduate from Lovely Professional University (LPU) and certified AI practitioner with 4+ years of hands-on experience scaling brands through high-converting Meta Ads, scroll-stopping video editing, social media management, and custom web/app development.
-          </p>
-
-          <div class="hero-actions">
-            <a href="https://wa.me/917006181540" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <i class="fab fa-whatsapp"></i>
-              <span>Book Strategy Call</span>
-            </a>
-            <a href="#projects" class="btn btn-outline">
-              <span>Explore Featured Work</span>
-              <i class="fas fa-arrow-down"></i>
-            </a>
-          </div>
-
-          <!-- Quick Direct Contact Strip -->
-          <div class="hero-contact-strip">
-            <a href="https://wa.me/917006181540" target="_blank" rel="noopener noreferrer" class="contact-pill" title="WhatsApp Direct">
-              <i class="fab fa-whatsapp"></i>
-              <span>+91 7006181540</span>
-            </a>
-            <a href="mailto:pallavisharma204@gmail.com" class="contact-pill" title="Email Direct">
-              <i class="fas fa-envelope"></i>
-              <span>pallavisharma204@gmail.com</span>
-            </a>
-            <a href="https://instagram.com/socialmediahandlewithpallavi" target="_blank" rel="noopener noreferrer" class="contact-pill" title="Instagram Profile">
-              <i class="fab fa-instagram"></i>
-              <span>@socialmediahandlewithpallavi</span>
-            </a>
-            <span class="contact-pill" title="Headquarters Location">
-              <i class="fas fa-location-dot"></i>
-              <span>Jammu, India</span>
-            </span>
-          </div>
+      <!-- Interactive Hook Switcher (15 Hook Showcase) -->
+      <div class="hook-switcher-container">
+        <div class="hook-switcher-header">
+          <span class="hook-switcher-title">⚡ Explore Our 15 Real Growth Promises:</span>
+          <span class="hook-counter" id="hookCounter">1 of 15 Hook Variations</span>
         </div>
-
-        <!-- Hero Framed Visual Portrait -->
-        <div class="hero-visual">
-          <div class="portrait-frame-container">
-            <!-- Floating Credential Badge 1 (Top Left) -->
-            <div class="floating-badge badge-top-left">
-              <div class="badge-icon">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-              <div class="badge-text">
-                <strong>MBA (LPU)</strong>
-                <span>Certified AI Practitioner</span>
-              </div>
-            </div>
-
-            <!-- Floating Credential Badge 2 (Bottom Right) -->
-            <div class="floating-badge badge-bottom-right">
-              <div class="badge-icon">
-                <i class="fas fa-rocket"></i>
-              </div>
-              <div class="badge-text">
-                <strong>Co-Founder</strong>
-                <span>Impact Digital Agency</span>
-              </div>
-            </div>
-
-            <!-- Portrait Image Card with Fail-Safe Fallback -->
-            <div class="portrait-img-card">
-              <img 
-                src="./assets/pallavi-gupta.jpg" 
-                alt="Pallavi Gupta - Social Media Strategist, Digital Marketer & Developer" 
-                class="portrait-photo"
-                id="pallavi-portrait"
-                onerror="this.style.display='none'; document.getElementById('portrait-fallback').classList.add('active');"
-              >
-              <!-- Clean Fallback Card if asset path fails -->
-              <div class="portrait-fallback" id="portrait-fallback">
-                <div class="fallback-initials">PG</div>
-                <h3 style="font-size: 1.4rem; color: #FFFFFF; margin-bottom: 0.3rem;">Pallavi Gupta</h3>
-                <p style="color: var(--gold-light); font-size: 0.85rem; font-weight: 600;">MBA (LPU) • Digital Strategist & Developer</p>
-              </div>
-            </div>
-          </div>
+        <div class="hook-pills" id="hookPillsContainer">
+          <!-- 15 Pills populated via JS -->
         </div>
       </div>
-    </section>
 
-    <!-- ====================================================================
-         Metrics & Authority Strip
-         ==================================================================== -->
-    <section class="metrics-strip">
-      <div class="container">
-        <div class="metrics-grid">
-          <div class="metric-item">
-            <div class="metric-icon-box">
-              <i class="fas fa-calendar-check"></i>
-            </div>
-            <div class="metric-text">
-              <h4>4+ Years</h4>
-              <p>Hands-on Digital & Tech Experience</p>
-            </div>
-          </div>
+      <p class="section-subtitle" style="max-width: 820px; margin: 0 auto 2.5rem; font-size: 1.25rem;">
+        You don't need fancy cameras, expensive video studios, or complicated tech skills. <br>
+        We give you simple phone shot-lists, edit viral reels with hooks and captions, post consistently, and bring customers straight to your WhatsApp.
+      </p>
 
-          <div class="metric-item">
-            <div class="metric-icon-box">
-              <i class="fas fa-award"></i>
-            </div>
-            <div class="metric-text">
-              <h4>MBA (LPU)</h4>
-              <p>Business Strategy & Leadership</p>
-            </div>
-          </div>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-lg btn-primary" id="heroCtaBtn" onclick="openWhatsAppAction('Gold Plan')">
+          <span>Start My Growth Today</span> ➔
+        </button>
+        <a href="#pricing" class="btn btn-lg btn-secondary">
+          View Growth Plans (From ₹3,000/mo)
+        </a>
+      </div>
 
-          <div class="metric-item">
-            <div class="metric-icon-box">
-              <i class="fas fa-brain"></i>
-            </div>
-            <div class="metric-text">
-              <h4>AI Certified</h4>
-              <p>Prompt & Workflow Automation</p>
-            </div>
-          </div>
-
-          <div class="metric-item">
-            <div class="metric-icon-box">
-              <i class="fas fa-chart-line"></i>
-            </div>
-            <div class="metric-text">
-              <h4>10M+ Reach</h4>
-              <p>Organic & Paid Impressions Managed</p>
-            </div>
-          </div>
+      <!-- Authority Metrics Strip -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num text-orange">4+ Years</div>
+          <div class="stat-label">Hands-on Execution Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num text-white">100%</div>
+          <div class="stat-label">Done-For-You Workflow</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num text-orange">₹6,000</div>
+          <div class="stat-label">Free Bonus Bundle Included</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num text-white">30-Day</div>
+          <div class="stat-label">Traction & Consistency Guarantee</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ====================================================================
-         About Me / Executive Profile
-         ==================================================================== -->
-    <section class="about-section" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-content-left">
-            <div class="section-tag">
-              <i class="fas fa-user-tie"></i>
-              <span>Executive Profile</span>
-            </div>
-            <h3>Bridging Business Strategy, Creative Storytelling & Modern Technology</h3>
-            <p>
-              I am <strong>Pallavi Gupta</strong>, a Social Media Strategist, Digital Marketer, and Web/App Developer based in Jammu, India. Holding an <strong>MBA from Lovely Professional University (LPU)</strong> and certified in Artificial Intelligence, I look at digital growth through the lens of business viability, quantifiable ROI, and enduring brand equity.
-            </p>
-            <p>
-              As the <strong>Co-Founder of Impact Digital</strong> ("We create impact, you see growth"), I lead multi-channel campaigns that combine high-converting Meta paid ads, thumb-stopping short-form video editing, algorithmic social takeover, and robust web architecture.
-            </p>
-            <p>
-              Whether scaling a personal brand from 10k to 150k followers or engineering high-performance web applications, my methodology eliminates guesswork through data-backed funnels and relentless creative testing.
-            </p>
-            <div style="margin-top: 1.8rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-              <a href="#contact" class="btn btn-primary">
-                <span>Collaborate With Me</span>
-                <i class="fas fa-arrow-right"></i>
-              </a>
-              <a href="https://instagram.com/socialmediahandlewithpallavi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                <i class="fab fa-instagram" style="color: #E1306C;"></i>
-                <span>Instagram Portfolio</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Credential Highlight Cards -->
-          <div class="about-highlights-grid">
-            <div class="credential-card">
-              <div class="credential-icon">
-                <i class="fas fa-building-columns"></i>
-              </div>
-              <h4>MBA — LPU</h4>
-              <span class="sub-tag">Lovely Professional University</span>
-              <p>Advanced mastery in marketing management, consumer psychology, organizational leadership, and ROI-driven business strategy.</p>
-            </div>
-
-            <div class="credential-card">
-              <div class="credential-icon">
-                <i class="fas fa-microchip"></i>
-              </div>
-              <h4>Certified in AI</h4>
-              <span class="sub-tag">Artificial Intelligence Practitioner</span>
-              <p>Harnessing machine learning models, automated content workflows, sentiment analysis, and intelligent ad campaign targeting.</p>
-            </div>
-
-            <div class="credential-card">
-              <div class="credential-icon">
-                <i class="fas fa-fire"></i>
-              </div>
-              <h4>Co-Founder</h4>
-              <span class="sub-tag">Impact Digital Agency</span>
-              <p>Executive leadership driving end-to-end digital transformation for creators, enterprises, and high-growth innovators.</p>
-            </div>
-
-            <div class="credential-card">
-              <div class="credential-icon">
-                <i class="fas fa-code"></i>
-              </div>
-              <h4>Full-Stack Builder</h4>
-              <span class="sub-tag">Web & PWA Development</span>
-              <p>Crafting high-speed, responsive, production-ready web platforms, conversion landing pages, and interactive client engines.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Services & Core Expertise
-         ==================================================================== -->
-    <section class="services-section" id="services">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">
-            <i class="fas fa-bolt"></i>
-            <span>Core Capabilities</span>
-          </div>
-          <h2 class="section-title">Engineered For Measurable Growth & Revenue</h2>
-          <p class="section-desc">
-            Full-spectrum digital execution integrating analytical business rigor with scroll-stopping creative mastery.
-          </p>
-        </div>
-
-        <div class="services-grid">
-          <!-- Service 1 -->
-          <div class="service-card">
-            <div class="service-icon-wrap">
-              <i class="fas fa-bullhorn"></i>
-            </div>
-            <h3 class="service-title">Social Media Management</h3>
-            <p class="service-description">
-              End-to-end account handling across Instagram, YouTube, and Facebook. Strategic content calendars, community nurturing, and algorithmic engagement loops.
-            </p>
-            <div class="service-features-list">
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Strategic 30-Day Content Calendars</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Carousel & Graphic Design Mastery</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Direct DM & Lead Generation Funnels</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Service 2 -->
-          <div class="service-card">
-            <div class="service-icon-wrap">
-              <i class="fas fa-chart-pie"></i>
-            </div>
-            <h3 class="service-title">Performance Meta Ads</h3>
-            <p class="service-description">
-              High-ROAS paid advertising architectures on Meta (Facebook & Instagram). Deep audience retargeting, creative testing, and reduced Customer Acquisition Costs (CAC).
-            </p>
-            <div class="service-features-list">
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>A/B Creative & Hook Testing</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Custom & Lookalike Audience Building</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Weekly Data & Conversion Auditing</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Service 3 -->
-          <div class="service-card">
-            <div class="service-icon-wrap">
-              <i class="fas fa-video"></i>
-            </div>
-            <h3 class="service-title">Video Editing & Viral Reels</h3>
-            <p class="service-description">
-              High-retention short-form video editing for Reels and YouTube Shorts. Cinematic cuts, kinetic captions, pattern interrupts, and thumb-stopping sound design.
-            </p>
-            <div class="service-features-list">
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>First-3-Second Hook Architecture</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Dynamic Typography & Sound Effects</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>B-Roll Pacing for >80% Watch Time</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Service 4 -->
-          <div class="service-card">
-            <div class="service-icon-wrap">
-              <i class="fas fa-laptop-code"></i>
-            </div>
-            <h3 class="service-title">Web & App Development</h3>
-            <p class="service-description">
-              Bespoke, lightning-fast digital platforms built with pure semantic HTML5, modern CSS3, vanilla JavaScript, PWAs, and Google Firebase cloud backends.
-            </p>
-            <div class="service-features-list">
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Fast, Mobile-First Semantic Code</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Firebase Auth & Firestore Integration</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>High-Converting Lead Landing Pages</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Service 5 -->
-          <div class="service-card">
-            <div class="service-icon-wrap">
-              <i class="fas fa-wand-magic-sparkles"></i>
-            </div>
-            <h3 class="service-title">AI Workflow Automation</h3>
-            <p class="service-description">
-              Integrating cutting-edge artificial intelligence into brand workflows: automated research, audience sentiment analysis, dynamic copy variants, and smart analytics.
-            </p>
-            <div class="service-features-list">
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>AI Content Scaling & Scripting</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Workflow Automation for Marketing</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Predictive Growth Trend Spotting</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Service 6 -->
-          <div class="service-card">
-            <div class="service-icon-wrap">
-              <i class="fas fa-crown"></i>
-            </div>
-            <h3 class="service-title">Executive Personal Branding</h3>
-            <p class="service-description">
-              Positioning founders, consultants, and leaders as undisputed industry authorities through strategic narrative positioning and omnichannel omnipresence.
-            </p>
-            <div class="service-features-list">
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Thought Leadership Narrative Strategy</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Executive Bio & Portfolio Polishing</span>
-              </div>
-              <div class="service-feature-item">
-                <i class="fas fa-check"></i>
-                <span>Media Presence & Speaking Positioning</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Featured Projects & Case Studies (Dynamic & Filterable)
-         ==================================================================== -->
-    <section class="projects-section" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">
-            <i class="fas fa-layer-group"></i>
-            <span>Curated Showcase</span>
-          </div>
-          <h2 class="section-title">Featured Projects & Case Studies</h2>
-          <p class="section-desc">
-            Real deployments, verifiable growth metrics, and high-performance digital platforms delivered with precision.
-          </p>
-        </div>
-
-        <!-- Filter Navigation Tabs -->
-        <div class="filter-tabs">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="web-dev">Web & App Dev</button>
-          <button class="filter-btn" data-filter="social-media">Social Media</button>
-          <button class="filter-btn" data-filter="meta-ads">Meta Ads</button>
-          <button class="filter-btn" data-filter="video-production">Video Production</button>
-        </div>
-
-        <!-- Dynamic Projects Grid (Populated & Managed via script.js) -->
-        <div class="projects-grid" id="projects-grid">
-          <!-- Dynamically injected via script.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Testimonials & Verifiable Social Proof
-         ==================================================================== -->
-    <section class="testimonials-section" id="testimonials">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">
-            <i class="fas fa-star"></i>
-            <span>Client Endorsements</span>
-          </div>
-          <h2 class="section-title">Trusted By Founders & High-Growth Brands</h2>
-          <p class="section-desc">
-            Direct feedback from entrepreneurs and creators who transformed their digital trajectories through collaboration.
-          </p>
-        </div>
-
-        <div class="testimonials-grid">
-          <!-- Testimonial 1 -->
-          <div class="testimonial-card">
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p class="testimonial-text">
-              "Pallavi's strategic clarity is exceptional. Her team took our creator channel from 10k to 150k followers in 90 days. The short-form video hooks and reel pacing were unmatched. Easily the highest ROI partnership we made this year!"
-            </p>
-            <div class="testimonial-author-box">
-              <div class="author-avatar">AS</div>
-              <div class="author-meta">
-                <h5>Ananya Sharma</h5>
-                <span>Lifestyle & Skincare Creator (@glowwithananya)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 2 -->
-          <div class="testimonial-card">
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p class="testimonial-text">
-              "Working with Pallavi on our Meta ad funnels was a masterclass in performance marketing. She drove our ROAS up to 4.8x while cutting cost-per-acquisition. Her MBA background genuinely shows in how she looks at business numbers."
-            </p>
-            <div class="testimonial-author-box">
-              <div class="author-avatar">RM</div>
-              <div class="author-meta">
-                <h5>Rohit Mehta</h5>
-                <span>Founder, FitPulse Activewear</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 3 -->
-          <div class="testimonial-card">
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p class="testimonial-text">
-              "Pallavi doesn't just build websites; she builds conversion machines. Her work on our digital platform was fast, responsive, and beautifully structured. A true blend of technical ability, design taste, and strategic execution."
-            </p>
-            <div class="testimonial-author-box">
-              <div class="author-avatar">SC</div>
-              <div class="author-meta">
-                <h5>Sagar Chandrabhash</h5>
-                <span>Technology Architect & Digital Lead</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Contact & Consultation Section
-         ==================================================================== -->
-    <section class="contact-section" id="contact">
-      <div class="container contact-grid">
-        <!-- Left: Direct Contact Information -->
-        <div class="contact-info-panel">
-          <div class="section-tag">
-            <i class="fas fa-envelope-open-text"></i>
-            <span>Get In Touch</span>
-          </div>
-          <h3>Let's Engineer Your Next Growth Phase</h3>
-          <p>
-            Whether you need a complete social media takeover, high-converting Meta ads, cinematic video editing, or a modern web platform—reach out directly to begin the conversation.
-          </p>
-
-          <div class="contact-methods-list">
-            <!-- WhatsApp Direct -->
-            <a href="https://wa.me/917006181540" target="_blank" rel="noopener noreferrer" class="contact-method-card">
-              <div class="method-icon" style="background: #E8FBF0; color: #25D366; border-color: rgba(37, 211, 102, 0.3);">
-                <i class="fab fa-whatsapp"></i>
-              </div>
-              <div class="method-details">
-                <h5>Phone & WhatsApp</h5>
-                <span>+91 7006181540</span>
-              </div>
-            </a>
-
-            <!-- Direct Email -->
-            <a href="mailto:pallavisharma204@gmail.com" class="contact-method-card">
-              <div class="method-icon">
-                <i class="fas fa-envelope"></i>
-              </div>
-              <div class="method-details">
-                <h5>Direct Email</h5>
-                <span>pallavisharma204@gmail.com</span>
-              </div>
-            </a>
-
-            <!-- Instagram Handle -->
-            <a href="https://instagram.com/socialmediahandlewithpallavi" target="_blank" rel="noopener noreferrer" class="contact-method-card">
-              <div class="method-icon" style="background: #FDF2F8; color: #E1306C; border-color: rgba(225, 48, 108, 0.3);">
-                <i class="fab fa-instagram"></i>
-              </div>
-              <div class="method-details">
-                <h5>Instagram Official</h5>
-                <span>@socialmediahandlewithpallavi</span>
-              </div>
-            </a>
-
-            <!-- Location -->
-            <div class="contact-method-card">
-              <div class="method-icon">
-                <i class="fas fa-location-dot"></i>
-              </div>
-              <div class="method-details">
-                <h5>Location & Availability</h5>
-                <span>Jammu, India • Available Worldwide</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Dual-Mode Interactive Form -->
-        <div class="contact-form-card">
-          <div class="form-header">
-            <h4>Send a Direct Project Message</h4>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">
-              Fill in your details below and choose to send directly via <strong>WhatsApp</strong> or <strong>Email</strong>.
-            </p>
-          </div>
-
-          <form id="portfolio-contact-form">
-            <div class="form-group">
-              <label class="form-label" for="client-name">Your Full Name *</label>
-              <input type="text" id="client-name" class="form-control" placeholder="e.g. Rahul Sharma" required>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-              <div class="form-group">
-                <label class="form-label" for="client-email">Email Address</label>
-                <input type="email" id="client-email" class="form-control" placeholder="rahul@brand.com">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="client-phone">Phone / WhatsApp</label>
-                <input type="tel" id="client-phone" class="form-control" placeholder="+91 98765 43210">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="client-service">Primary Service of Interest</label>
-              <select id="client-service" class="form-control">
-                <option value="Social Media Management">Social Media Strategy & Management</option>
-                <option value="Performance Meta Ads">High-ROAS Meta & Paid Advertising</option>
-                <option value="Short-Form Video Production">Viral Reels & Video Editing</option>
-                <option value="Custom Web / App Development">Web & App Development</option>
-                <option value="Executive Personal Branding">Executive Personal Branding</option>
-                <option value="Full Digital Growth Retainer">Full Digital Growth Retainer</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="client-message">Project Goals & Scope *</label>
-              <textarea id="client-message" class="form-control" placeholder="Tell me about your brand, current challenges, timeline, and growth goals..." required></textarea>
-            </div>
-
-            <!-- Dual Submission Buttons -->
-            <div class="form-submit-row">
-              <button type="button" id="btn-send-whatsapp" class="btn btn-whatsapp">
-                <i class="fab fa-whatsapp"></i>
-                <span>Send via WhatsApp</span>
-              </button>
-              <button type="button" id="btn-send-email" class="btn btn-primary">
-                <i class="fas fa-paper-plane"></i>
-                <span>Send via Email</span>
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ====================================================================
-       Footer
-       ==================================================================== -->
-  <footer class="site-footer">
+  <!-- ==========================================================================
+       SECTION 2: SUBHEADLINE & CORE VALUE PROPOSITION
+       ========================================================================== -->
+  <section class="section section-alt" id="subheadline">
     <div class="container">
-      <div class="footer-grid">
-        <!-- Col 1: Brand Info -->
-        <div class="footer-brand">
-          <div class="nav-brand" style="margin-bottom: 0.5rem;">
-            <div class="brand-monogram">PG</div>
-            <div class="brand-details">
-              <span class="brand-name">PALLAVI GUPTA</span>
-              <span class="brand-title">Strategist & Developer</span>
+      <div class="value-box">
+        <span class="badge badge-fire" style="margin-bottom: 1rem;">WHAT MAKES IMPACT DIGITAL DIFFERENT</span>
+        <h2 class="value-statement">
+          "We don't sell useless theory or complicated marketing jargon. <br>
+          <span class="gradient-text">We create the impact, and you see measurable business growth.</span>"
+        </h2>
+        <p style="max-width: 780px; margin: 0 auto; font-size: 1.1rem; color: var(--text-muted);">
+          Most agency owners speak in English that confuses local businessmen, deliver pretty templates that never get leads, and abandon you when numbers don’t move. Impact Digital is built on solid ground: guided by senior mentor Sanjeev Jaiswal and executed by certified practitioners Pallavi Gupta, Jasmine, and Sagar Chandrabhash.
+        </p>
+
+        <div class="value-grid">
+          <div class="value-point">
+            <div class="value-point-icon">⏱️</div>
+            <h3 class="value-point-title">Only 15 Mins of Your Time</h3>
+            <p class="text-muted" style="font-size: 0.925rem;">
+              You record raw clips on your own mobile phone following our bulletproof shot-list. That is all. We do the script, hook, subtitles, audio, and publishing.
+            </p>
+          </div>
+          <div class="value-point">
+            <div class="value-point-icon">🎯</div>
+            <h3 class="value-point-title">Direct Lead Generation</h3>
+            <p class="text-muted" style="font-size: 0.925rem;">
+              Vanity likes do not pay rent. Every reel, post, and story is engineered with clear Call-to-Actions driving customers straight to your WhatsApp & phone.
+            </p>
+          </div>
+          <div class="value-point">
+            <div class="value-point-icon">📈</div>
+            <h3 class="value-point-title">Compounding 90-Day System</h3>
+            <p class="text-muted" style="font-size: 0.925rem;">
+              Social media is not lottery. Our structured 3-month roadmap builds your visual identity in Month 1, ramps up reach in Month 2, and scales inquiries in Month 3.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 3: PROBLEM SECTION (6 REAL PAIN POINTS)
+       ========================================================================== -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">THE HARD REALITY</div>
+        <h2 class="section-title">Are You Struggling With Any of These <span class="text-orange">6 Pain Points?</span></h2>
+        <p class="section-subtitle">
+          If you have ever felt frustrated with social media, you are not alone. 95% of hardworking business owners face these exact roadblocks every day:
+        </p>
+      </div>
+
+      <div class="problems-grid">
+        <div class="problem-card">
+          <div class="problem-number">PAIN POINT #01</div>
+          <h3 class="problem-title">Posting Randomly With Zero Consistency</h3>
+          <p class="problem-desc">
+            You post 3 days in a row with full enthusiasm, get 40 views from relatives, get disheartened, and abandon your page for 3 weeks.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-number">PAIN POINT #02</div>
+          <h3 class="problem-title">Zero Walk-in Enquiries or Real Customers</h3>
+          <p class="problem-desc">
+            You spend money on posters and graphics, but your phone never rings. Nobody asks for your prices, courses, or services.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-number">PAIN POINT #03</div>
+          <h3 class="problem-title">Total Confusion Over Trending Hooks & Audio</h3>
+          <p class="problem-desc">
+            Algorithms change every week. You have no idea which audio to choose, how to write engaging subtitles, or how to design click-worthy covers.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-number">PAIN POINT #04</div>
+          <h3 class="problem-title">Wasted Money on Hollow Online Courses</h3>
+          <p class="problem-desc">
+            You bought courses promising "1 Lakh followers in 7 days", but all you got were basic motivational slides with zero practical execution help.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-number">PAIN POINT #05</div>
+          <h3 class="problem-title">Feeling Camera Shy & Technically Overwhelmed</h3>
+          <p class="problem-desc">
+            You know your craft inside-out, but you freeze in front of the camera and don't know video editing software like Premiere or CapCut.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-number">PAIN POINT #06</div>
+          <h3 class="problem-title">Competitors Stealing Your Local Market</h3>
+          <p class="problem-desc">
+            Less experienced competitors in your city are getting famous on Instagram just because their reels look professional and active.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 4: SOLUTION SECTION (IMPACT DIGITAL DONE-FOR-YOU)
+       ========================================================================== -->
+  <section class="section section-alt" id="solution">
+    <div class="container">
+      <div class="solution-layout">
+        <div>
+          <div class="section-tag">THE COMPLETE SOLUTION</div>
+          <h2 class="section-title">Enter <span class="gradient-text">Impact Digital</span>: Your Done-For-You Growth Engine</h2>
+          <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+            Imagine never worrying about what to post tomorrow. You focus 100% on serving your clients, running your shop, or coaching your students—while Impact Digital turns your phone recordings into high-converting social media dominance.
+          </p>
+
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="step-num-badge">1</div>
+              <div class="step-content">
+                <h4>1. Monthly Strategy & Content Calendar</h4>
+                <p>We plan your entire month's themes, hooks, captions, and hashtag research in advance. No guessing games.</p>
+              </div>
+            </div>
+
+            <div class="solution-step">
+              <div class="step-num-badge">2</div>
+              <div class="step-content">
+                <h4>2. Simple 15-Minute Guided Phone Recording</h4>
+                <p>We send you exact shot-by-shot guidelines. You just hold your phone, talk or show your work for 15 minutes, and send us the raw clips.</p>
+              </div>
+            </div>
+
+            <div class="solution-step">
+              <div class="step-num-badge">3</div>
+              <div class="step-content">
+                <h4>3. Studio-Grade Reel Editing & Branding</h4>
+                <p>We cut dead silence, add scroll-stopping hooks, dual-language subtitles, trending audio, and high-converting custom cover art.</p>
+              </div>
+            </div>
+
+            <div class="solution-step">
+              <div class="step-num-badge">4</div>
+              <div class="step-content">
+                <h4>4. Timely Posting & WhatsApp Lead Routing</h4>
+                <p>We publish at peak audience hours, handle comment prompts, manage DM inquiries, and direct ready buyers straight to your WhatsApp.</p>
+              </div>
             </div>
           </div>
-          <p class="footer-bio">
-            MBA (LPU) graduate and certified AI practitioner scaling brands through high-converting Meta Ads, viral video production, social strategy, and custom web/app development.
+        </div>
+
+        <div class="solution-banner">
+          <img src="./assets/logo.jpg" alt="Impact Digital" class="solution-logo" onerror="this.src='./assets/image_ffba42.jpg'">
+          <h3 style="font-size: 1.75rem; margin-bottom: 0.75rem;">"We Create Impact, You See Growth"</h3>
+          <p class="text-muted" style="margin-bottom: 2rem; font-size: 0.95rem;">
+            The only agency with deep roots in MBA strategy, AI-certified systems, and real on-ground results across India.
           </p>
-          <div class="footer-social-links">
-            <a href="https://wa.me/917006181540" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="WhatsApp Chat" aria-label="WhatsApp">
-              <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="https://instagram.com/socialmediahandlewithpallavi" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Instagram Profile" aria-label="Instagram">
-              <i class="fab fa-instagram"></i>
-            </a>
-            <a href="mailto:pallavisharma204@gmail.com" class="footer-social-btn" title="Email" aria-label="Email">
-              <i class="fas fa-envelope"></i>
-            </a>
-            <a href="tel:+917006181540" class="footer-social-btn" title="Telephone" aria-label="Phone">
-              <i class="fas fa-phone"></i>
-            </a>
+          <div style="background: rgba(255, 90, 0, 0.1); border: 1px solid var(--border-orange); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-size: 0.85rem; color: var(--primary-orange); font-weight: 700; text-transform: uppercase; margin-bottom: 0.25rem;">OUR GUARANTEE</div>
+            <div style="font-size: 1.05rem; font-weight: 600; color: #fff;">Clear communication, zero hidden surprises, and weekly progress updates.</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Col 2: Navigation -->
-        <div>
-          <h4 class="footer-heading">Quick Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="#hero">Executive Home</a></li>
-            <li><a href="#about">About & Credentials</a></li>
-            <li><a href="#services">Core Capabilities</a></li>
-            <li><a href="#projects">Featured Projects</a></li>
-            <li><a href="#testimonials">Client Testimonials</a></li>
-            <li><a href="#contact">Direct Consultation</a></li>
-          </ul>
+  <!-- ==========================================================================
+       SECTION 5: BENEFITS SECTION (9 RESULT-FOCUSED POINTS)
+       ========================================================================== -->
+  <section class="section" id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">WHAT'S IN IT FOR YOU</div>
+        <h2 class="section-title">9 Reasons Working With Us <span class="text-orange">Changes Everything</span></h2>
+        <p class="section-subtitle">
+          Here is the concrete transformation your personal brand and business will experience:
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">📱</div>
+          <h3 class="benefit-title">1. Instant Professional Identity</h3>
+          <p class="benefit-desc">Your profile looks like a certified authority in your industry with custom bio, sleek highlights, and unified visual aesthetic.</p>
         </div>
 
-        <!-- Col 3: Ventures & Platforms -->
-        <div>
-          <h4 class="footer-heading">Ventures & Code</h4>
-          <ul class="footer-links">
-            <li><a href="https://github.com/prashantsharma615/impact-digital" target="_blank" rel="noopener noreferrer">Impact Digital Agency</a></li>
-            <li><a href="https://github.com/prashantsharma615/krishanastrologer" target="_blank" rel="noopener noreferrer">Krishan Astrologer PWA</a></li>
-            <li><a href="https://instagram.com/socialmediahandlewithpallavi" target="_blank" rel="noopener noreferrer">Instagram (@socialmediahandlewithpallavi)</a></li>
-            <li><a href="https://portfolio-eight-phi-94.vercel.app/" target="_blank" rel="noopener noreferrer">Live Vercel Deployment</a></li>
-          </ul>
+        <div class="benefit-card">
+          <div class="benefit-icon">🎬</div>
+          <h3 class="benefit-title">2. Scroll-Stopping Viral Reels</h3>
+          <p class="benefit-desc">Clean cuts, dynamic zoom-ins, bold subtitles, and 3-second psychological hooks that keep viewers glued till the end.</p>
         </div>
 
-        <!-- Col 4: Executive Administration -->
-        <div>
-          <h4 class="footer-heading">Studio Management</h4>
-          <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 1rem; line-height: 1.6;">
-            Authorized studio manager to dynamically add, edit, or remove showcase projects.
-          </p>
-          <button type="button" class="btn-admin-access" id="btn-open-admin">
-            <i class="fas fa-lock"></i>
-            <span>Project CMS Portal</span>
+        <div class="benefit-card">
+          <div class="benefit-icon">💬</div>
+          <h3 class="benefit-title">3. Regular Inquiries on WhatsApp</h3>
+          <p class="benefit-desc">Every piece of content contains a clear reason for interested people to message you directly for pricing and bookings.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">⏰</div>
+          <h3 class="benefit-title">4. Save 40+ Hours Every Month</h3>
+          <p class="benefit-desc">No more staring at blank screens wondering what to post or struggling with confusing video editing software late at night.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🏆</div>
+          <h3 class="benefit-title">5. Outshine Local Competitors</h3>
+          <p class="benefit-desc">While your competition is still posting boring static flyers, your dynamic video content dominates the local explore page.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">📊</div>
+          <h3 class="benefit-title">6. Transparent Monthly Reports</h3>
+          <p class="benefit-desc">Receive clear, easy-to-understand reports showing reach, new followers, top-performing reels, and enquiry statistics.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🤝</div>
+          <h3 class="benefit-title">7. Active DM & Comment Nurturing</h3>
+          <p class="benefit-desc">We help answer questions in comments, build rapport with genuine prospects, and ensure no lead is left unattended.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🚀</div>
+          <h3 class="benefit-title">8. Multi-Platform Amplification</h3>
+          <p class="benefit-desc">Extend your reach seamlessly beyond Instagram into YouTube Shorts and Facebook with zero extra effort on your part.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">💎</div>
+          <h3 class="benefit-title">9. Free ₹6,000 Bonus Bundle</h3>
+          <p class="benefit-desc">Get our full Business Consultation, Social Media Audit, and Ready Student/Client Record Tracker completely free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 6: FEATURES SECTION (DELIVERABLES BREAKDOWN TABLE)
+       ========================================================================== -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">TRANSPARENT DELIVERABLES</div>
+        <h2 class="section-title">The Complete <span class="gradient-text">Feature-By-Feature Breakdown</span></h2>
+        <p class="section-subtitle">
+          Every deliverable we promise is clearly documented, scheduled, and tracked. Here is what is included and why it matters to your business:
+        </p>
+      </div>
+
+      <div class="features-table-wrap">
+        <table class="features-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">Feature</th>
+              <th style="width: 45%;">What's Included</th>
+              <th style="width: 30%;">Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="feature-tag">Profile Makeover</span>
+                <span class="badge badge-fire" style="font-size: 0.7rem;">Week 1 Setup</span>
+              </td>
+              <td>Comprehensive bio rewrite with keywords, crisp high-res DP alignment, branded highlight covers, and WhatsApp booking action buttons.</td>
+              <td>Turns first-time profile visitors into followers in less than 3 seconds.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-tag">Content Calendar</span>
+                <span class="badge badge-fire" style="font-size: 0.7rem;">Every Month</span>
+              </td>
+              <td>30-day structured roadmap containing exact reel ideas, educational themes, promotional posts, captions, and researched hashtags.</td>
+              <td>Eliminates daily stress and ensures your brand never goes silent.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-tag">Professional Reel Editing</span>
+                <span class="badge badge-fire" style="font-size: 0.7rem;">Core Service</span>
+              </td>
+              <td>Dynamic zoom cuts, bold animated subtitles (Hindi/English), sound effects, trending audio matching, and custom cover thumbnails.</td>
+              <td>Hooks users before they scroll away and triggers the Instagram algorithm.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-tag">Daily Story Strategies</span>
+                <span class="badge badge-fire" style="font-size: 0.7rem;">Daily/Weekly</span>
+              </td>
+              <td>Behind-the-scenes stories, daily routine clips, interactive polls, customer proof, and direct DM-generating question boxes.</td>
+              <td>Stories sell to existing followers who already trust your brand.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-tag">Community & DM Care</span>
+                <span class="badge badge-fire" style="font-size: 0.7rem;">Gold & Diamond</span>
+              </td>
+              <td>Quick replies to potential customer comments, spam moderation, and routing serious queries to your private WhatsApp number.</td>
+              <td>Prevents interested prospects from buying from a competitor instead.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-tag">Meta Ads & Paid Growth</span>
+                <span class="badge badge-fire" style="font-size: 0.7rem;">Diamond Plan</span>
+              </td>
+              <td>Targeted Instagram & Facebook ad campaign setup, location radius targeting, lead form setup, and conversion tracking (ad spend separate).</td>
+              <td>Brings instant inquiries when you want to accelerate beyond organic reach.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="feature-tag">Monthly Strategy Review</span>
+                <span class="badge badge-fire" style="font-size: 0.7rem;">Accountability</span>
+              </td>
+              <td>Detailed PDF performance report plus a 1-on-1 strategy call to review top-performing content and set targets for next month.</td>
+              <td>Ensures continuous compounding growth month after month.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 7: WHO IS THIS FOR (7 AUDIENCE CATEGORIES)
+       ========================================================================== -->
+  <section class="section" id="audience">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">TARGET AUDIENCE</div>
+        <h2 class="section-title">Built Specifically for <span class="text-orange">7 Types of Visionaries</span></h2>
+        <p class="section-subtitle">
+          Whether you sell physical products, local services, coaching, or your personal skills—Impact Digital is tailored to your unique market:
+        </p>
+      </div>
+
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="audience-icon">🏪</div>
+          <h3 class="audience-title">1. Local Business Owners & Shops</h3>
+          <p class="audience-desc">Salons, boutiques, fitness gyms, cafes, jewelry showrooms, and clinics that need customers walking into their store every single week.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">🥋</div>
+          <h3 class="audience-title">2. Sports Academies & Akhadas</h3>
+          <p class="audience-desc">Martial arts trainers, kushti pehlwans (like Satpal Dahiya), yoga gurus, and sports institutes seeking new student admissions and sponsorships.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">🎓</div>
+          <h3 class="audience-title">3. Coaches, Tutors & Consultants</h3>
+          <p class="audience-desc">Career counselors, language teachers, business mentors, and fitness coaches wanting high-ticket clients without chasing them.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">💻</div>
+          <h3 class="audience-title">4. Freelancers & Solo Creators</h3>
+          <p class="audience-desc">Designers, video editors, web developers, and writers who want to escape low-paying freelance marketplaces and attract premium direct clients.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">💼</div>
+          <h3 class="audience-title">5. Job Professionals Building Authority</h3>
+          <p class="audience-desc">Corporate professionals and executives wanting to build a respected personal brand on LinkedIn and Instagram for career elevation.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">🏡</div>
+          <h3 class="audience-title">6. Homemaker & Home Entrepreneurs</h3>
+          <p class="audience-desc">Home bakers, handmade craft makers, reselling businesses, and customized gifting brands scaling from living room to nationwide orders.</p>
+        </div>
+
+        <div class="audience-card">
+          <div class="audience-icon">🌱</div>
+          <h3 class="audience-title">7. Beginners Starting From Scratch</h3>
+          <p class="audience-desc">Anyone who has 0 followers and 0 tech knowledge today, but has the fire and passion to build an inspiring online footprint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 8: OFFER BREAKDOWN (STACKED PACKAGES & PRICING + TEAM)
+       ========================================================================== -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">AFFORDABLE MONTHLY PACKAGES</div>
+        <h2 class="section-title">Select Your <span class="gradient-text">Impact Digital Growth Plan</span></h2>
+        <p class="section-subtitle">
+          Transparent pricing designed for Indian businesses. Advance monthly payment. No hidden fees. <br>
+          We recommend a minimum 3-month plan for sustainable compounding growth.
+        </p>
+
+        <!-- Pricing Toggle -->
+        <div class="pricing-switcher-wrap" style="margin-top: 2rem;">
+          <span class="switch-label active" id="labelMonthly">Monthly Advance</span>
+          <div class="pricing-switch" id="pricingSwitch">
+            <div class="switch-toggle"></div>
+          </div>
+          <span class="switch-label" id="labelQuarterly">Quarterly 3-Month Plan <span class="save-pill">Save 10%</span></span>
+        </div>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div class="pricing-cards-grid">
+        <!-- PREMIUM -->
+        <div class="pricing-card">
+          <div class="plan-header">
+            <h3 class="plan-name">PREMIUM</h3>
+            <p class="plan-tagline">Online pehchaan ki shuruaat — Best for starters</p>
+            <div class="plan-price-wrap">
+              <span class="plan-currency">₹</span>
+              <span class="plan-price" id="pricePremium">3,000</span>
+              <span class="plan-period">/ month</span>
+            </div>
+          </div>
+
+          <ul class="plan-features-list">
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Profile Setup & Optimisation</strong> (Bio, DP, branded highlights)</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>8 Posts/Month</strong> (4 high-retention reels + 4 graphics/carousels)</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Basic Reel Editing</strong> with subtitles, cuts & audio</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Captions & Researched Hashtags</strong> for organic reach</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>3 Stories/Week</strong> to maintain daily presence</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Monthly Content Calendar</strong> in advance</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Monthly Performance Report</strong></span>
+            </li>
+            <li class="plan-feature-item" style="color: var(--primary-orange);">
+              <span class="plan-feature-icon">🎁</span>
+              <span><strong>FREE ₹6,000 Bonus Bundle</strong> (Audit, Consultation & Tracker)</span>
+            </li>
+          </ul>
+
+          <button class="btn btn-secondary btn-block" onclick="openWhatsAppAction('Premium Plan ₹3,000')">
+            Choose Premium
+          </button>
+        </div>
+
+        <!-- GOLD (MOST POPULAR) -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge-popular">MOST POPULAR • BEST ROI</div>
+          <div class="plan-header">
+            <h3 class="plan-name text-orange">GOLD PLAN</h3>
+            <p class="plan-tagline">Growth aur enquiries — For serious business scaling</p>
+            <div class="plan-price-wrap">
+              <span class="plan-currency">₹</span>
+              <span class="plan-price text-orange" id="priceGold">5,000</span>
+              <span class="plan-period">/ month</span>
+            </div>
+          </div>
+
+          <ul class="plan-features-list">
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Everything in Premium Included</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>15 Posts/Month</strong> (10 viral reels + 5 carousels/posts)</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Premium Reel Editing</strong> — 3s hook, trending sound, custom cover</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Daily Stories (5–6/Week)</strong> for active customer engagement</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Comment & DM Management</strong> — Fast enquiry routing</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Timely Posting & Competitor Research</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Local Collaborations & Shoutout Outreach</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Monthly Report + Live 1-on-1 Strategy Call</strong></span>
+            </li>
+            <li class="plan-feature-item" style="color: var(--primary-orange);">
+              <span class="plan-feature-icon">🎁</span>
+              <span><strong>FREE ₹6,000 Bonus Bundle</strong> (Audit, Consultation & Tracker)</span>
+            </li>
+          </ul>
+
+          <button class="btn btn-primary btn-block" onclick="openWhatsAppAction('Gold Plan ₹5,000 (Recommended)')">
+            Choose Gold (Most Popular) ➔
+          </button>
+        </div>
+
+        <!-- DIAMOND -->
+        <div class="pricing-card">
+          <div class="plan-header">
+            <h3 class="plan-name">DIAMOND</h3>
+            <p class="plan-tagline">Poora brand aur business growth — Total dominance</p>
+            <div class="plan-price-wrap">
+              <span class="plan-currency">₹</span>
+              <span class="plan-price" id="priceDiamond">10,000</span>
+              <span class="plan-period">/ month</span>
+            </div>
+          </div>
+
+          <ul class="plan-features-list">
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Everything in Gold Included</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>25+ Posts/Month</strong> (18 high-production reels + 7 carousels)</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>YouTube Shorts & Facebook Cross-Posting</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Meta Ads Setup & Management</strong> (ad budget separate)</span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Sponsorship & Brand-Deal Outreach</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Event & Course Launch Promotion Campaigns</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>WhatsApp Business Setup & Automated Replies</strong></span>
+            </li>
+            <li class="plan-feature-item">
+              <span class="plan-feature-icon">✓</span>
+              <span><strong>Priority VIP Support + Bi-Weekly Strategy Calls</strong></span>
+            </li>
+            <li class="plan-feature-item" style="color: var(--primary-orange);">
+              <span class="plan-feature-icon">🎁</span>
+              <span><strong>FREE ₹6,000 Bonus Bundle</strong> (Audit, Consultation & Tracker)</span>
+            </li>
+          </ul>
+
+          <button class="btn btn-secondary btn-block" onclick="openWhatsAppAction('Diamond Plan ₹10,000')">
+            Choose Diamond
           </button>
         </div>
       </div>
 
+      <!-- Pricing Notes -->
+      <div class="plan-notes-banner">
+        <strong>Important Plan Notes:</strong> Meta/Instagram ad spend is paid directly by the client to Meta; package fees cover end-to-end strategy, creative production, management, and reporting. All payments are strictly monthly advance. We recommend a 3-month commitment to allow the social media algorithm and compounding growth to deliver full returns.
+      </div>
+
+      <!-- ==========================================================================
+           TEAM & PARTNERS SHOWCASE (WIRED WITH REAL ASSETS & LINKS)
+           ========================================================================== -->
+      <div class="team-section-wrap" id="team">
+        <div class="section-header" style="margin-bottom: 2.5rem;">
+          <div class="section-tag">LEADERSHIP & MENTORSHIP</div>
+          <h2 class="section-title">Meet the Minds Behind <span class="gradient-text">Impact Digital</span></h2>
+          <p class="section-subtitle">
+            An extraordinary combination of strategic executive mentorship, AI certifications, and seasoned execution specialists:
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Coach Sanjeev Jaiswal -->
+          <div class="team-card">
+            <div class="team-photo-wrap">
+              <img src="./assets/sanjeev-jaiswal.jpg" alt="Coach Sanjeev Jaiswal" class="team-photo" onerror="this.src='./assets/WhatsApp Image 2026-10-29 at 7.27.15 PM.jpg'">
+              <span class="team-badge-role">Agency Mentor</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Sanjeev Jaiswal</h3>
+              <div class="team-credentials">AI Trainer • Career Counselor • Business Coach</div>
+              <p class="team-bio">
+                Renowned executive mentor empowering thousands across India. Guides Impact Digital's strategic direction, client business models, and leadership development.
+              </p>
+              <div class="team-actions">
+                <a href="https://coach-sanjeev-jaiswal.vercel.app/" target="_blank" class="btn btn-sm btn-outline" style="flex:1;">Portfolio</a>
+                <a href="tel:+917307303355" class="btn btn-sm btn-secondary" title="Call Mentor">📞 Call</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pallavi Gupta -->
+          <div class="team-card">
+            <div class="team-photo-wrap">
+              <img src="./assets/pallavi-gupta.jpg" alt="Pallavi Gupta" class="team-photo" onerror="this.src='./assets/image_c94e26-using-this-upload-image-create-my-professional-ima-create-a-full-corporate-office-backg.jpg'">
+              <span class="team-badge-role">Co-Founder & Partner</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Pallavi Gupta</h3>
+              <div class="team-credentials">MBA (LPU) • Certified AI Practitioner • Strategist</div>
+              <p class="team-bio">
+                4+ years scaling personal brands and D2C businesses through high-converting Meta Ads, strategic reel production, and custom web/app development.
+              </p>
+              <div class="team-actions">
+                <a href="https://pallavi-portfolio-orpin.vercel.app/" target="_blank" class="btn btn-sm btn-outline" style="flex:1;">Portfolio</a>
+                <a href="tel:+917006181540" class="btn btn-sm btn-primary" title="Call Pallavi">📞 Call</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jasmine (Jaspinder Kaur) -->
+          <div class="team-card">
+            <div class="team-photo-wrap">
+              <img src="./assets/jasmine.jpg" alt="Jasmine Jaspinder Kaur" class="team-photo" onerror="this.src='./assets/WhatsApp Image 2026-10-28 at 12.58.13 PM.jpeg'">
+              <span class="team-badge-role">Partner & Content Lead</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Jasmine (Jaspinder)</h3>
+              <div class="team-credentials">Content & Reel Strategist • Storyteller</div>
+              <p class="team-bio">
+                Creative powerhouse specializing in lifestyle hooks, viral scriptwriting, and visual storytelling that resonates with youth and regional audiences.
+              </p>
+              <div class="team-actions">
+                <a href="https://jaspinderkaur.vercel.app/" target="_blank" class="btn btn-sm btn-outline" style="flex:1;">Portfolio</a>
+                <a href="tel:+918899722256" class="btn btn-sm btn-secondary" title="Call Jasmine">📞 Call</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sagar Chandrabhash -->
+          <div class="team-card">
+            <div class="team-photo-wrap">
+              <img src="./assets/sagar-chandrabhash.jpg" alt="Sagar Chandrabhash" class="team-photo" onerror="this.src='./assets/WhatsApp Image 2026-10-27 at 5.11.20 PM.jpeg'">
+              <span class="team-badge-role">Partner & Growth Lead</span>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Sagar Chandrabhash</h3>
+              <div class="team-credentials">Growth Specialist • Video Producer</div>
+              <p class="team-bio">
+                Specialist in retention-first video editing, platform algorithms, fast-paced shorts, and lead routing funnels that convert viewers into paying customers.
+              </p>
+              <div class="team-actions">
+                <a href="https://sagar-chandrabhash-p-pbfp.bolt.host/" target="_blank" class="btn btn-sm btn-outline" style="flex:1;">Portfolio</a>
+                <a href="tel:+916006886434" class="btn btn-sm btn-secondary" title="Call Sagar">📞 Call</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 9: BONUSES SECTION (3 BONUSES WORTH ₹6,000 FREE)
+       ========================================================================== -->
+  <section class="section" id="bonuses">
+    <div class="container">
+      <div class="bonus-banner">
+        <div class="bonus-val-tag">LIMITED TIME OFFER • 100% FREE</div>
+        <h2 style="font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin-bottom: 0.75rem; color: #fff;">
+          Get This <span class="text-orange">₹6,000 Bonus Bundle</span> Completely FREE!
+        </h2>
+        <p style="font-size: 1.15rem; color: var(--text-muted); max-width: 720px; margin: 0 auto;">
+          When you sign up for any of our packages (Premium, Gold, or Diamond), you instantly unlock these 3 essential business boosters at ₹0:
+        </p>
+      </div>
+
+      <div class="bonuses-grid">
+        <div class="bonus-card">
+          <div class="bonus-badge-val">WORTH ₹2,000 • FREE</div>
+          <div class="bonus-step-num">1</div>
+          <h3 class="bonus-title">Free 1-on-1 Business Consultation</h3>
+          <p class="bonus-desc">
+            A dedicated private strategy session to map your academy, shop, or personal brand goals, study your target customers, and engineer an exact roadmap for admissions, bookings, and sponsors.
+          </p>
+        </div>
+
+        <div class="bonus-card">
+          <div class="bonus-badge-val">WORTH ₹2,000 • FREE</div>
+          <div class="bonus-step-num">2</div>
+          <h3 class="bonus-title">Free In-Depth Social Media Audit</h3>
+          <p class="bonus-desc">
+            A complete written diagnostic review of your existing Instagram page, competitors in your city, content loopholes, and immediate 7-day quick-wins to optimize your visibility.
+          </p>
+        </div>
+
+        <div class="bonus-card">
+          <div class="bonus-badge-val">WORTH ₹2,000 • FREE</div>
+          <div class="bonus-step-num">3</div>
+          <h3 class="bonus-title">Student / Client Record Maintaining Tracker</h3>
+          <p class="bonus-desc">
+            A ready-to-use, mobile-friendly tracker for your academy or business: track student admissions, joining dates, monthly fees, attendance, and follow-ups effortlessly on your smartphone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 10: SOCIAL PROOF / CUSTOMER REVIEWS (5 AUTHENTIC CASE STUDIES)
+       ========================================================================== -->
+  <section class="section section-alt" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">REAL CLIENT FEEDBACK</div>
+        <h2 class="section-title">Trusted by Athletes, Coaches & <span class="gradient-text">Local Entrepreneurs</span></h2>
+        <p class="section-subtitle">
+          Here is what our clients have to say about the clarity, consistency, and enquiries they received after partnering with Impact Digital:
+        </p>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1: Satpal Dahiya -->
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              "Pehle hum sirf akhade me practice karte the aur dangal jeette the, par Instagram par kuch nahi dikhta tha. Impact Digital ne hamari desi diet aur daand-baithak ki aisi reels banayi ki ab door-door se bachhe akhada join karne ke liye phone kar rahe hain!"
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">SD</div>
+            <div>
+              <div class="author-name">Satpal Dahiya</div>
+              <div class="author-role">Pehlwan • Kushti & Akhada Founder</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2: Rohit Fitness -->
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              "I used to spend 3 hours daily trying to edit reels on InShot with zero results. Pallavi and Sagar streamlined my entire content. My gym memberships doubled in 60 days, and I don't touch editing anymore."
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">RK</div>
+            <div>
+              <div class="author-name">Rohit Khurana</div>
+              <div class="author-role">Fitness Studio Owner & Strength Coach</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3: Neha's Boutique -->
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              "As a homemaker running a custom suit and saree boutique, I had zero tech understanding. Impact Digital guided me on simple phone videos. Their reel covers and WhatsApp CTA brought orders from 8 different states!"
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">NS</div>
+            <div>
+              <div class="author-name">Neha Sharma</div>
+              <div class="author-role">Founder, Designer Ethnic Wear</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4: Ankit Career Trainer -->
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              "Under Coach Sanjeev Jaiswal's guidance, their content calendar positioned me as an AI & career expert. The ₹5,000 Gold package paid for itself in the first 2 weeks when I closed three ₹15,000 consulting clients."
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">AV</div>
+            <div>
+              <div class="author-name">Ankit Verma</div>
+              <div class="author-role">Career Counselor & Tech Educator</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 5: Dr. Raman Dental Clinic -->
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              "Most agencies make generic cartoon posts. Impact Digital shot doctor-patient awareness reels that answered local patients' fears. Our dental implant consultations surged significantly."
+            </p>
+          </div>
+          <div class="review-author">
+            <div class="author-avatar">DR</div>
+            <div>
+              <div class="author-name">Dr. Raman Mehta</div>
+              <div class="author-role">Oral Surgeon & Dental Clinic Chain</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 11: URGENCY & SCARCITY SECTION (3 ETHICAL VARIATIONS)
+       ========================================================================== -->
+  <section class="section" id="urgency">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">WHY YOU MUST ACT TODAY</div>
+        <h2 class="section-title">3 Honest Reasons to <span class="text-orange">Begin Right Now</span></h2>
+        <p class="section-subtitle">
+          We believe in strict ethical scarcity. We maintain high quality by keeping our monthly client cohort intentionally small:
+        </p>
+      </div>
+
+      <div class="urgency-grid">
+        <div class="urgency-card">
+          <div class="urgency-icon">🔒</div>
+          <h3 class="urgency-title">1. Strict 5-Client Monthly Cap</h3>
+          <p class="urgency-desc">
+            To give dedicated personal attention, customized video editing, and fast response times, we never accept more than 5 new clients per month.
+          </p>
+          <div class="slots-pill">Only 3 Slots Left for This Batch</div>
+        </div>
+
+        <div class="urgency-card">
+          <div class="urgency-icon">🎁</div>
+          <h3 class="urgency-title">2. Free ₹6,000 Bonus Window</h3>
+          <p class="urgency-desc">
+            The free 1-on-1 Consultation, Full Business Audit, and Student Record Tracker are complimentary only for clients onboarding in the current batch.
+          </p>
+          <div class="slots-pill" style="background: #25D366;">100% Free With Any Plan</div>
+        </div>
+
+        <div class="urgency-card">
+          <div class="urgency-icon">📈</div>
+          <h3 class="urgency-title">3. 90-Day Compounding Curve</h3>
+          <p class="urgency-desc">
+            Every week you delay is another week your competitor captures your audience. Social media momentum takes 30 to 90 days to compound into exponential business profit.
+          </p>
+          <div class="slots-pill" style="background: #333;">Start Early • Win Big</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 12: CTA BUTTON COPY (20 STRONG ACTION-DRIVEN CTAs)
+       ========================================================================== -->
+  <section class="section section-alt" id="cta-showcase">
+    <div class="container">
+      <div class="cta-showcase-box">
+        <div class="section-tag">TAKE DECISIVE ACTION</div>
+        <h2 style="font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 0.5rem; color: #fff;">
+          Choose How You Want to <span class="text-orange">Ignite Your Business</span>
+        </h2>
+        <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto 1.5rem;">
+          Click any of our 20 action statements below to customize your direct WhatsApp message to our team:
+        </p>
+
+        <!-- 20 Interactive CTA Chips -->
+        <div class="cta-grid-20" id="ctaGrid20">
+          <!-- Populated by script.js with 20 strong, under-5-word CTAs -->
+        </div>
+
+        <div class="cta-trigger-large">
+          <button class="btn btn-lg btn-primary btn-block" id="primaryCtaTrigger" onclick="openWhatsAppAction('Custom Selection')">
+            <span>Start My Growth Today</span> ➔
+          </button>
+          <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim);">
+            Instant WhatsApp reply • No spam • Direct conversation with Pallavi & Team
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 13: FAQS & LEAD CAPTURE / CONTACT / UPI
+       ========================================================================== -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="faq-contact-grid">
+        <!-- FAQs -->
+        <div>
+          <div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Answers to Every Question Before You Join</h2>
+          <p style="margin-bottom: 2rem; color: var(--text-muted);">
+            Clear, honest answers to help you make a confident decision:
+          </p>
+
+          <div class="faq-list">
+            <div class="faq-item active">
+              <button class="faq-question">
+                <span>Do I need to buy expensive cameras or lights?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                No! 90% of viral reels today are shot on normal smartphones. All you need is your phone and decent natural daylight. We provide simple shot-lists showing you exactly where to stand and what to say.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Why is payment required in advance every month?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Digital marketing involves upfront planning, calendar design, script research, and dedicated video editing time reserved specifically for your business. Advance monthly payment ensures unbroken consistency throughout the month.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Is Meta / Instagram Ad spend included in the package?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                No, the ad budget is paid directly by you to Meta (Facebook/Instagram). Our Diamond package fee covers campaign strategy, copywriting, creative design, targeting setup, and lead tracking.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>How fast will I see enquiries and customer results?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                In Month 1, your profile makeover and initial reels establish trust. By Month 2, consistent posting and algorithmic reach pick up. In Month 3, regular compounding enquiries follow. That's why we strongly recommend sticking with our 3-month system.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>What if I freeze or feel shy in front of the camera?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                That is completely normal! You can start with b-roll videos (showing your hands working, products, behind-the-scenes in your shop or gym) paired with voiceovers or text subtitles. We guide you step-by-step until you feel 100% confident.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Lead / Quote Form & UPI Details -->
+        <div id="contact">
+          <div class="booking-form-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+              <h3 style="font-size: 1.5rem; color: #fff;">Book Your Strategy Session</h3>
+              <span class="badge badge-fire">QUICK RESPONSE</span>
+            </div>
+            <p style="font-size: 0.925rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+              Fill out this quick form. It immediately notifies our team and connects you directly to our WhatsApp lead desk:
+            </p>
+
+            <form id="leadCaptureForm">
+              <div class="form-group">
+                <label class="form-label" for="leadName">Your Full Name *</label>
+                <input type="text" id="leadName" class="form-control" placeholder="e.g. Satpal Dahiya / Rajesh Sharma" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leadPhone">WhatsApp Number *</label>
+                <input type="tel" id="leadPhone" class="form-control" placeholder="e.g. +91 70061 81540" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leadBusiness">Business / Profession / Niche</label>
+                <input type="text" id="leadBusiness" class="form-control" placeholder="e.g. Akhada, Gym, Boutique, Coach, Student">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leadPlan">Select Desired Plan</label>
+                <select id="leadPlan" class="form-control">
+                  <option value="GOLD Plan (₹5,000/mo - Most Popular)">GOLD Plan (₹5,000/mo - Most Popular)</option>
+                  <option value="PREMIUM Plan (₹3,000/mo)">PREMIUM Plan (₹3,000/mo)</option>
+                  <option value="DIAMOND Plan (₹10,000/mo)">DIAMOND Plan (₹10,000/mo)</option>
+                  <option value="Custom Enterprise Growth Consultation">Custom Growth Consultation</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leadMessage">Any Specific Goal or Challenge?</label>
+                <textarea id="leadMessage" class="form-control" rows="3" placeholder="Tell us what you want to achieve (more enquiries, branding, admissions)..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" style="padding: 1rem;">
+                Submit & Connect on WhatsApp ➔
+              </button>
+            </form>
+
+            <!-- UPI Payment Details -->
+            <div class="upi-pay-card">
+              <div>
+                <div style="font-size: 0.775rem; text-transform: uppercase; color: var(--text-dim); font-weight: 700;">Official Advance Payment UPI ID</div>
+                <div class="upi-id-code" id="upiIdText">pallavisharma204@okhdfcbank</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="copyUPIId()">
+                Copy UPI ID 📋
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <img src="./assets/logo.jpg" alt="Impact Digital" class="footer-logo" onerror="this.src='./assets/image_ffba42.jpg'">
+            <div>
+              <span class="brand-name">IMPACT <span class="text-orange">DIGITAL</span></span>
+              <div class="brand-subtext">IDEAS | STRATEGY | VISIBILITY | GROWTH</div>
+            </div>
+          </div>
+          <p class="footer-tagline">
+            "We create impact, you see growth." <br>
+            A high-converting social media marketing, viral video editing, and digital growth agency built for ambitious Indian creators, business owners, and coaches.
+          </p>
+          <div style="font-size: 0.85rem; color: var(--text-dim);">
+            📍 Headquarters: Jammu, J&K, India • Serving Clients Nationwide & Globally
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#hero" class="footer-link">Home</a></li>
+            <li><a href="#problem" class="footer-link">The 6 Pain Points</a></li>
+            <li><a href="#solution" class="footer-link">Our Solution</a></li>
+            <li><a href="#features" class="footer-link">Deliverables</a></li>
+            <li><a href="#pricing" class="footer-link">Monthly Packages</a></li>
+            <li><a href="#bonuses" class="footer-link">₹6,000 Bonus Bundle</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Team Portfolios</h4>
+          <ul class="footer-links">
+            <li><a href="https://coach-sanjeev-jaiswal.vercel.app/" target="_blank" class="footer-link">Coach Sanjeev Jaiswal</a></li>
+            <li><a href="https://pallavi-portfolio-orpin.vercel.app/" target="_blank" class="footer-link">Pallavi Gupta (MBA)</a></li>
+            <li><a href="https://jaspinderkaur.vercel.app/" target="_blank" class="footer-link">Jasmine (Jaspinder Kaur)</a></li>
+            <li><a href="https://sagar-chandrabhash-p-pbfp.bolt.host/" target="_blank" class="footer-link">Sagar Chandrabhash</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Direct Contact Desk</h4>
+          <ul class="footer-links" style="gap: 0.85rem;">
+            <li>📞 <strong>Sanjeev Jaiswal:</strong> <a href="tel:+917307303355" class="footer-link">+91 73073 03355</a></li>
+            <li>📞 <strong>Pallavi Gupta:</strong> <a href="tel:+917006181540" class="footer-link">+91 70061 81540</a></li>
+            <li>📞 <strong>Jasmine Kaur:</strong> <a href="tel:+918899722256" class="footer-link">+91 88997 22256</a></li>
+            <li>📞 <strong>Sagar Chandrabhash:</strong> <a href="tel:+916006886434" class="footer-link">+91 60068 86434</a></li>
+            <li>💳 <strong>UPI ID:</strong> <span style="color: var(--primary-amber);">pallavisharma204@okhdfcbank</span></li>
+          </ul>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <p>© 2026 Pallavi Gupta. All Rights Reserved. Engineered with Pure Semantic HTML5, Modern CSS3 & Vanilla JavaScript.</p>
-        <p>Location: Jammu, India • Co-Founder, Impact Digital</p>
+        <div>
+          © 2026 <strong>Impact Digital</strong>. All rights reserved. IDEAS | STRATEGY | VISIBILITY | GROWTH.
+        </div>
+        <div>
+          Strictly Pure HTML5, CSS3 & Vanilla JavaScript • Zero Framework Overhead
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- ====================================================================
-       Admin Project Manager Modal (Password-Protected)
-       ==================================================================== -->
-  <div class="admin-modal-overlay" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-dialog-title">
-    <div class="admin-modal-container">
-      <div class="admin-modal-header">
-        <div class="admin-modal-title" id="admin-dialog-title">
-          <i class="fas fa-sliders"></i>
-          <span>Pallavi Gupta | Project Studio CMS</span>
+  <!-- ==========================================================================
+       FLOATING WHATSAPP TRIGGER
+       ========================================================================== -->
+  <div class="floating-whatsapp" onclick="openWhatsAppAction('Direct Floating Chat')" title="Chat on WhatsApp with Impact Digital">
+    💬
+  </div>
+
+  <!-- ==========================================================================
+       ADMIN PANEL MODAL (PASSWORD PROTECTED: impact2026)
+       ========================================================================== -->
+  <div class="modal-overlay" id="adminModalOverlay">
+    <div class="admin-modal-card">
+      <button class="modal-close-btn" id="closeAdminBtn">✕</button>
+
+      <!-- Login View -->
+      <div id="adminLoginView">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <img src="./assets/logo.jpg" alt="Logo" style="height: 60px; margin: 0 auto 1rem; border-radius: 8px;">
+          <h3 style="font-size: 1.5rem; color: #fff;">Impact Digital Admin Portal</h3>
+          <p style="font-size: 0.875rem; color: var(--text-dim);">Authorized Agency Personnel Only</p>
         </div>
-        <button type="button" class="modal-close-btn" id="btn-close-admin" aria-label="Close Admin Modal">&times;</button>
+
+        <form id="adminLoginForm" style="max-width: 360px; margin: 0 auto;">
+          <div class="form-group">
+            <label class="form-label" for="adminPasswordInput">Admin Master Password</label>
+            <input type="password" id="adminPasswordInput" class="form-control" placeholder="Enter password (default: impact2026)" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="padding: 0.85rem;">
+            Unlock Dashboard 🔓
+          </button>
+        </form>
       </div>
 
-      <div class="admin-modal-body">
-        <!-- View 1: Password Authentication -->
-        <div id="admin-login-view">
-          <div style="text-align: center; margin-bottom: 1.8rem;">
-            <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--gold-pale); color: var(--gold-primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem auto; font-size: 1.35rem; border: 1px solid var(--border-gold);">
-              <i class="fas fa-shield-halved"></i>
-            </div>
-            <h4 style="font-size: 1.35rem; color: var(--navy-primary); margin-bottom: 0.3rem;">Admin Authentication</h4>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Enter master password to manage your portfolio showcase projects.</p>
-            <p style="font-size: 0.78rem; color: var(--gold-primary); margin-top: 0.3rem; font-weight: 600;">Default Password: pallavi2026</p>
+      <!-- Dashboard View -->
+      <div id="adminDashboardView" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h3 style="font-size: 1.5rem; color: #fff;">Agency Lead & Operations Center</h3>
+            <span class="badge badge-fire">Impact Digital v1.0 Production</span>
           </div>
-
-          <form id="admin-login-form" style="max-width: 360px; margin: 0 auto;">
-            <div class="form-group">
-              <label class="form-label" for="admin-password-input">Master Password</label>
-              <input type="password" id="admin-password-input" class="form-control" placeholder="Enter password..." required autofocus>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-              <i class="fas fa-unlock"></i>
-              <span>Access Studio Manager</span>
-            </button>
-          </form>
+          <button onclick="exportLeadsCSV()" class="btn btn-sm btn-outline">📥 Export Leads CSV</button>
         </div>
 
-        <!-- View 2: Dashboard -->
-        <div id="admin-dashboard-view" style="display: none;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.8rem;">
-            <div>
-              <span class="status-badge" style="margin-bottom: 0; padding: 0.25rem 0.8rem; font-size: 0.76rem;">
-                <span class="status-dot"></span> Authenticated Admin Session
-              </span>
-            </div>
-            <div style="display: flex; gap: 0.6rem;">
-              <button type="button" class="btn btn-outline btn-sm" id="btn-reset-projects" title="Reset back to default showcase">
-                <i class="fas fa-rotate-left"></i> Restore Defaults
-              </button>
-              <button type="button" class="btn btn-primary btn-sm" id="btn-admin-logout" style="background: #DC2626; border-color: #DC2626;">
-                <i class="fas fa-arrow-right-from-bracket"></i> Logout
-              </button>
-            </div>
+        <div class="admin-stats-row">
+          <div class="admin-stat-card">
+            <div style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase;">Total Leads Ingested</div>
+            <div id="adminTotalLeads" style="font-size: 2rem; font-weight: 800; color: var(--primary-orange);">0</div>
           </div>
-
-          <!-- Tabs -->
-          <div class="admin-tab-nav">
-            <button type="button" class="admin-tab-btn active" data-tab="tab-add-proj">Add New Project</button>
-            <button type="button" class="admin-tab-btn" data-tab="tab-manage-proj">Existing Projects</button>
-            <button type="button" class="admin-tab-btn" data-tab="tab-security-proj">Security</button>
+          <div class="admin-stat-card">
+            <div style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase;">Most Requested Plan</div>
+            <div id="adminPopularPlan" style="font-size: 1.25rem; font-weight: 700; color: #fff;">GOLD (₹5,000)</div>
           </div>
-
-          <!-- Tab 1: Add Project -->
-          <div class="admin-tab-panel active" id="tab-add-proj">
-            <form id="admin-add-project-form">
-              <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label" for="new-proj-title">Project Title *</label>
-                  <input type="text" id="new-proj-title" class="form-control" placeholder="e.g. Luxury D2C Scale Campaign" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="new-proj-category">Category *</label>
-                  <select id="new-proj-category" class="form-control" required>
-                    <option value="web-dev">Web & App Dev</option>
-                    <option value="social-media">Social Media</option>
-                    <option value="meta-ads">Meta Ads</option>
-                    <option value="video-production">Video Production</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="new-proj-metric">Highlight Metric / Badge</label>
-                <input type="text" id="new-proj-metric" class="form-control" placeholder="e.g. 5.2x ROAS or +85K Followers">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="new-proj-desc">Detailed Case Summary *</label>
-                <textarea id="new-proj-desc" class="form-control" rows="3" placeholder="Explain the problem solved, execution strategy, and measurable impact..." required></textarea>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="new-proj-tags">Technologies / Focus Tags (Comma Separated)</label>
-                <input type="text" id="new-proj-tags" class="form-control" placeholder="Meta Ads, Premiere Pro, Retargeting Funnel">
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem;">
-                <div class="form-group">
-                  <label class="form-label" for="new-proj-link">External URL (optional)</label>
-                  <input type="url" id="new-proj-link" class="form-control" placeholder="https://instagram.com/...">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="new-proj-link-label">Button Label</label>
-                  <input type="text" id="new-proj-link-label" class="form-control" placeholder="View Live Case">
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">
-                <i class="fas fa-plus"></i>
-                <span>Publish Project to Portfolio</span>
-              </button>
-            </form>
-          </div>
-
-          <!-- Tab 2: Existing Projects List -->
-          <div class="admin-tab-panel" id="tab-manage-proj">
-            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1rem;">
-              Review active projects currently displayed in your portfolio grid. You can delete or manage any project here.
-            </p>
-            <div class="project-admin-list" id="admin-project-list">
-              <!-- Dynamically populated via script.js -->
+          <div class="admin-stat-card">
+            <div style="font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase;">Slots Remaining Setting</div>
+            <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.35rem;">
+              <input type="number" id="adminSlotsInput" min="1" max="10" value="3" style="width: 60px; background:#000; border:1px solid #444; color:#fff; text-align:center; border-radius:4px;">
+              <button onclick="saveAdminSlots()" class="btn btn-sm btn-secondary" style="padding: 0.2rem 0.6rem;">Save</button>
             </div>
           </div>
+        </div>
 
-          <!-- Tab 3: Security & Password Update -->
-          <div class="admin-tab-panel" id="tab-security-proj">
-            <form id="admin-change-password-form" style="max-width: 380px;">
-              <div class="form-group">
-                <label class="form-label" for="admin-current-pwd">Current Password</label>
-                <input type="password" id="admin-current-pwd" class="form-control" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="admin-new-pwd">New Master Password</label>
-                <input type="password" id="admin-new-pwd" class="form-control" required minlength="4">
-              </div>
-              <button type="submit" class="btn btn-outline" style="margin-top: 0.4rem;">
-                <i class="fas fa-key"></i>
-                <span>Update Password</span>
-              </button>
-            </form>
-          </div>
+        <!-- Inquiries Table -->
+        <h4 style="margin: 1.5rem 0 0.5rem; color: #fff;">Incoming Client Enquiries (Stored in LocalStorage):</h4>
+        <div class="inquiry-table-wrap">
+          <table class="inquiry-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Client Name</th>
+                <th>WhatsApp Phone</th>
+                <th>Selected Plan</th>
+                <th>Business / Niche</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminLeadsTbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div class="toast-notification" id="site-toast" role="status" aria-live="polite">
-    <i class="fas fa-circle-check" id="toast-icon"></i>
-    <span id="toast-message">Action completed successfully</span>
-  </div>
+  <div class="toast-notice" id="toastNotice"></div>
 
-  <!-- Core JavaScript -->
+  <!-- JavaScript -->
   <script src="script.js"></script>
 </body>
 </html>
